@@ -40,9 +40,10 @@ describe("buildCalmWeekStrip", () => {
     expect(days).toHaveLength(7);
     const wed = days.find((day) => day.ymd === "2026-11-04");
     expect(wed?.isToday).toBe(true);
-    expect(wed?.events.some((event) => event.kind === "session" && event.label.includes("Valeria"))).toBe(
-      true
-    );
+    const session = wed?.events.find((event) => event.kind === "session");
+    expect(session?.kind === "session" && session.name).toBe("Valeria");
+    expect(session?.kind === "session" && session.time).toBe("18:00");
+    expect(session?.kind === "session" && session.label).toBe("Valeria 18:00");
 
     const thu = days.find((day) => day.ymd === "2026-11-05");
     expect(thu?.events.some((event) => event.kind === "free" && event.count === 2)).toBe(true);

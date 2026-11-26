@@ -100,15 +100,26 @@
   display: flex;
   flex-wrap: nowrap;
   gap: 6px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   min-width: 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.calm-pro2-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .calm-pro2-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  font: 700 12.5px/1 var(--sans);
+  flex: 0 0 auto;
+  display: block;
+  box-sizing: border-box;
+  max-width: 11.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 12.5px/1.2 var(--sans);
   padding: 7px 11px;
   border-radius: var(--radio-pildora, 99px);
   background: var(--menta);
@@ -179,18 +190,29 @@
 .calm-pro2-fila-disp {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-width: 0;
   font-size: 14px;
   color: var(--tinta-suave);
 }
 
 .calm-pro2-fila-disp b {
+  flex: none;
   font: 600 26px/1 var(--serif);
   color: var(--bosque);
 }
 
+.calm-pro2-fila-disp__pack {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .calm-pro2-fila-disp .calm-dots {
+  flex: none;
   margin-left: auto;
   align-self: center;
 }

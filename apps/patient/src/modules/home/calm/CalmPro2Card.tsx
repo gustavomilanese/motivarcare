@@ -3,9 +3,12 @@ import { type AppLanguage, type LocalizedText, textByLanguage } from "@therapy/i
 import { professionalAccessibleName } from "../../app/lib/professionalDisplayName";
 import { professionalPhotoSrc } from "../../app/services/api";
 import type { Message, Professional } from "../../app/types";
+import { CalmPro2Pills } from "./CalmPro2Pills";
 import { calmGivenName } from "./calmHomeFormat";
 import { IconChat, IconEscudo, IconFeedback, IconFlecha, IconPin } from "./calmIcons";
 import { calmProRatingLabel, calmProWroteLabel } from "./calmProMessageLabel";
+import { pro2PackageCaption, shouldShowPro2ShareHowGoing } from "./lib/pro2PackageProgress";
+import { resolvePro2SpecialtyPills } from "./lib/pro2SpecialtyPills";
 import { SessionCreditsMeter } from "./SessionCreditsMeter";
 import { useProfessionalThreadPreview } from "./useProfessionalThreadPreview";
 
@@ -36,16 +39,6 @@ function credentialsLine(professional: Professional, language: AppLanguage): str
     );
   }
   return parts.join(" · ");
-}
-
-function specialtyPills(professional: Professional): string[] {
-  const fromSpecs = professional.specialties.map((s) => s.trim()).filter(Boolean);
-  const approach = professional.approach.trim();
-  const pills = [...fromSpecs];
-  if (approach && !pills.some((p) => p.toLowerCase() === approach.toLowerCase())) {
-    pills.push(approach);
-  }
-  return pills.slice(0, 5);
 }
 
 /** Tarjeta derecha Inicio Ronda 2: pro + mensaje + sesiones + CTAs en una sola card. */
@@ -81,24 +74,22 @@ export function CalmPro2Card(props: {
     props.professional.rating > 0 ? calmProRatingLabel(props.professional.rating, props.language) : "";
   const country = props.countryLabel?.trim() ?? "";
   const given = calmGivenName(props.professional);
-  const packageLine = props.packageName.trim();
-  const withName =
-    packageLine && given && !packageLine.toLowerCase().includes(`con ${given.toLowerCase()}`)
-      ? `${packageLine} con ${given}`
-      : packageLine ||
-        (given
-          ? t(props.language, { es: `con ${given}`, en: `with ${given}`, pt: `com ${given}` })
-          : "");
-  const packSize = props.packageSize > 0 ? props.packageSize : Math.max(props.available, 0);
-  const delPaquete = packSize
-    ? t(props.language, {
-        es: `del paquete de ${packSize}${withName ? ` ${withName}` : ""}`,
-        en: `from the pack of ${packSize}${withName ? ` ${withName}` : ""}`,
-        pt: `do pacote de ${packSize}${withName ? ` ${withName}` : ""}`
-      })
-    : withName;
+  const delPaquete = pro2PackageCaption({
+    packageSize: props.packageSize,
+    available: props.available,
+    givenName: given,
+    language: props.language
+  });
   const credentials = credentialsLine(props.professional, props.language);
-  const pills = specialtyPills(props.professional);
+  const pills = resolvePro2SpecialtyPills({
+    specialties: props.professional.specialties,
+    approach: props.professional.approach,
+    limit: 3
+  });
+  const showShare = shouldShowPro2ShareHowGoing({
+    packageSize: props.packageSize,
+    available: props.available
+  });
 
   return (
     <article className="calm-card calm-pro2" data-tour="patient-tour-credits">
@@ -140,15 +131,7 @@ export function CalmPro2Card(props: {
         </div>
       </div>
 
-      {pills.length > 0 ? (
-        <div className="calm-pro2-pills">
-          {pills.map((pill) => (
-            <span key={pill} className="calm-pro2-chip">
-              {pill}
-            </span>
-          ))}
-        </div>
-      ) : null}
+      <CalmPro2Pills pills={pills} />
 
       {credentials ? (
         <p className="calm-pro2-credentials">
@@ -177,7 +160,7 @@ export function CalmPro2Card(props: {
         </span>
         <div className="calm-pro2-fila-disp">
           <b>{props.available}</b>
-          {delPaquete ? <span>{delPaquete}</span> : null}
+          {delPaquete ? <span className="calm-pro2-fila-disp__pack">{delPaquete}</span> : null}
           <SessionCreditsMeter
             language={props.language}
             available={props.available}
@@ -200,14 +183,16 @@ export function CalmPro2Card(props: {
           <IconChat size={18} />
           {t(props.language, { es: "Escribile", en: "Write", pt: "Escreva" })}
         </button>
-        <button type="button" className="calm-btn calm-btn--outline" onClick={props.onShareHowGoing}>
-          <IconFeedback size={18} />
-          {t(props.language, {
-            es: "Contanos cómo te va",
-            en: "Tell us how it's going",
-            pt: "Conte como está"
-          })}
-        </button>
+        {showShare ? (
+          <button type="button" className="calm-btn calm-btn--outline" onClick={props.onShareHowGoing}>
+            <IconFeedback size={18} />
+            {t(props.language, {
+              es: "Contanos cómo te va",
+              en: "Tell us how it's going",
+              pt: "Conte como está"
+            })}
+          </button>
+        ) : null}
       </div>
     </article>
   );

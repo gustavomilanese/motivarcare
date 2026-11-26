@@ -1,5 +1,5 @@
 import { type AppLanguage, textByLanguage, type LocalizedText } from "@therapy/i18n-config";
-import { formatClock } from "./calmHomeFormat";
+import { formatClock, formatClockEq } from "./calmHomeFormat";
 
 function t(language: AppLanguage, values: LocalizedText): string {
   return textByLanguage(language, values);
@@ -22,6 +22,11 @@ export type CalmWeekStripEvent =
   | {
       kind: "session";
       bookingId: string;
+      /** Nombre de pila (línea 1 del mock). */
+      name: string;
+      /** Hora 24h (línea 2 del mock, p. ej. `18:00`). */
+      time: string;
+      /** Accesible / legacy: `Valeria 18:00`. */
       label: string;
       done: boolean;
       photoUrl: string | null;
@@ -153,12 +158,15 @@ export function buildCalmWeekStrip(input: {
     for (const booking of dayBookings) {
       const pro = proById.get(booking.professionalId);
       const name = pro ? givenName(pro.fullName, pro.firstName) : "";
-      const clock = formatClock(booking.startsAt, input.timeZone, input.language);
+      const clock = formatClockEq(booking.startsAt, input.timeZone);
       const done = new Date(booking.endsAt).getTime() < input.now.getTime();
+      const label = done ? `${name} ${clock} ✓` : `${name} ${clock}`;
       events.push({
         kind: "session",
         bookingId: booking.id,
-        label: done ? `${name} ${clock} ✓` : `${name} ${clock}`,
+        name,
+        time: done ? `${clock} ✓` : clock,
+        label,
         done,
         photoUrl: input.photoMap[booking.professionalId] ?? null
       });

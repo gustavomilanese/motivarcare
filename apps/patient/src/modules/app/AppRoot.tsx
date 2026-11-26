@@ -610,10 +610,16 @@ function mapDirectoryProfessionalToLegacyProfessional(
     activePatientsCount: number;
     cancellationHours?: number;
     birthCountry?: string | null;
+    focusAreas?: string[];
     slots: Array<{ id: string; startsAt: string; endsAt: string }>;
   },
   language: AppLanguage
 ): Professional {
+  const specialtySeeds = [
+    item.focusPrimary,
+    ...(Array.isArray(item.focusAreas) ? item.focusAreas : []),
+    item.specialization
+  ].filter((value): value is string => Boolean(value && value.trim().length > 0));
   return {
     id: item.id,
     fullName: item.fullName,
@@ -622,7 +628,7 @@ function mapDirectoryProfessionalToLegacyProfessional(
     title: item.title || defaultProfessionalTitle(language),
     yearsExperience: item.yearsExperience,
     compatibility: item.compatibilityBase,
-    specialties: [item.specialization, item.focusPrimary].filter((value): value is string => Boolean(value && value.trim().length > 0)),
+    specialties: specialtySeeds,
     languages: item.languages ?? [],
     approach: item.therapeuticApproach ?? "",
     bio: item.bio ?? "",

@@ -62,6 +62,17 @@ export function formatClock(iso: string, timeZone: string, language: AppLanguage
   }).format(new Date(iso));
 }
 
+/** Hora de pastilla eq-cal Ronda 2 (`18:00`, 24h). */
+export function formatClockEq(iso: string, timeZone: string): string {
+  const zone = safeZone(timeZone);
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: zone
+  }).format(new Date(iso));
+}
+
 export function formatWeekday(iso: string, timeZone: string, language: AppLanguage): string {
   const zone = safeZone(timeZone);
   const label = new Intl.DateTimeFormat(localeTag(language), {

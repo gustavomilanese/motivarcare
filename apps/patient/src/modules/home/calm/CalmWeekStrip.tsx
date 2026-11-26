@@ -4,6 +4,7 @@ import { type AppLanguage, type LocalizedText, textByLanguage } from "@therapy/i
 import { professionalPhotoSrc } from "../../app/services/api";
 import type { Booking, Professional, TimeSlot } from "../../app/types";
 import { buildCalmWeekStrip } from "./buildCalmWeekStrip";
+import { CalmEqSessionEv } from "./CalmEqSessionEv";
 import { calmGivenName } from "./calmHomeFormat";
 import { IconFlecha } from "./calmIcons";
 import { useMobilePortal } from "../../app/hooks/useMobilePortal";
@@ -149,14 +150,13 @@ export function CalmWeekStrip(props: {
               {day.events.map((event, index) => {
                 if (event.kind === "session") {
                   return (
-                    <button
+                    <CalmEqSessionEv
                       key={`${event.bookingId}-${index}`}
-                      type="button"
-                      className="calm-eq-ev is-session"
+                      name={event.name}
+                      time={event.time}
+                      label={event.label}
                       onClick={() => props.onOpenBooking(event.bookingId)}
-                    >
-                      {event.label}
-                    </button>
+                    />
                   );
                 }
                 return (
