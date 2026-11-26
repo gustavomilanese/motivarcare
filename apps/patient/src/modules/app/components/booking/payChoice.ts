@@ -29,6 +29,8 @@ export function samePayChoice(left: PayChoice | null, right: PayChoice | null): 
   if (left === right) return true;
   if (!left || !right) return false;
   if (left.kind !== right.kind) return false;
-  if (left.kind === "individual" || left.kind === "discount") return true;
-  return left.planId === right.planId;
+  if (left.kind === "plan" && right.kind === "plan") {
+    return left.planId === right.planId;
+  }
+  return true;
 }
