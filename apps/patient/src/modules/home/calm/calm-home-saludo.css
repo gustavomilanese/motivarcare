@@ -1,44 +1,56 @@
-/* Saludo Inicio = Ronda 2 `.saludo` / `.t-fecha` / `.t1` / `.bajada`. */
+/* Saludo Inicio = Ronda 2 `.saludo` / `.t-fecha` / `.t1` / `.bajada` (valores literales del mock). */
 
 .calm-saludo {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
+  padding: 0;
 }
 
 .calm-home .calm-t-fecha {
   display: block;
   margin: 0;
+  padding: 0;
   font: 700 12px/1.4 var(--sans, "Manrope", system-ui, sans-serif);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--verde-medio, #2f6b51);
 }
 
-/* Mock `.t1` */
-.calm-home h1.calm-t1 {
+/* Mock: `.t1 { font: 500 42px/1.08 var(--serif); font-variation-settings: 'SOFT' 60; … }` */
+.calm-home h1.calm-t1,
+.calm-home .calm-saludo h1.calm-t1 {
   margin: 0;
+  padding: 0;
   font: 500 42px/1.08 var(--serif, "Fraunces", Georgia, serif);
   font-variation-settings: "SOFT" 60;
+  font-optical-sizing: auto;
   letter-spacing: -0.01em;
   color: var(--bosque, #1e4033);
 }
 
-.calm-home h1.calm-t1 em {
+/* Mock: `.t1 em { font-style: italic; color: var(--bosque-2); }` — hereda peso/SOFT del h1 */
+.calm-home h1.calm-t1 em,
+.calm-home .calm-saludo h1.calm-t1 em {
   font-family: inherit;
   font-style: italic;
-  font-weight: 500;
+  font-weight: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
   color: var(--bosque-2, #2a5543);
 }
 
+/* Mock: `.bajada { font-size: 18px; color: var(--tinta-suave); }` (line-height del body 1.5) */
 .calm-home .calm-bajada {
   margin: 0;
+  padding: 0;
   max-width: none;
   font-family: var(--sans, "Manrope", system-ui, sans-serif);
   font-size: 18px;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
+  letter-spacing: normal;
   color: var(--tinta-suave, #5d6a63);
 }
 
@@ -49,8 +61,10 @@
   }
 }
 
+/* Mock `.tel .t1` / `.tel .bajada` */
 @media (max-width: 1080px) {
-  .calm-home h1.calm-t1 {
+  .calm-home h1.calm-t1,
+  .calm-home .calm-saludo h1.calm-t1 {
     font-size: 32px;
   }
 
@@ -61,5 +75,10 @@
   .calm-home[data-calm-case="assigned"] .calm-bajada--desktop-only,
   .calm-home[data-calm-case="upcoming"] .calm-bajada--desktop-only {
     display: none;
+  }
+
+  /* Tel: saludo más pegado al chrome (mock `.cuerpo-tel` gap 14px) */
+  .calm-saludo {
+    margin-bottom: 14px;
   }
 }

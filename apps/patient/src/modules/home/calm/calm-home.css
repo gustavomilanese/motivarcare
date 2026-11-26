@@ -7,13 +7,15 @@
   padding: 8px 8px 88px;
 }
 
+/* Mock `.barra`: fila de iconos arriba; el saludo va debajo en flujo (no absolute). */
 .calm-toolbar-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
   min-height: 44px;
-  margin-bottom: 8px;
+  margin: 0;
+  padding: 0;
 }
 
 .calm-toolbar-row > .auth-brand {
@@ -1299,27 +1301,28 @@ body:has(.calm-match) .treatment-chat-fab__icon svg {
     gap: 0;
   }
 
+  /* Mock `.barra` + `.contenido`: 18px arriba / 48px laterales / saludo sin pad extra. */
   .portal-shell:has(.calm-home) .calm-home {
     position: relative;
-    padding: var(--portal-chrome-top, 26px) 48px 20px;
+    padding: 0 48px 40px;
   }
 
-  /* Menos aire entre «Entre sesiones» y el footer. */
   .portal-shell:has(.calm-home).portal-shell--site-footer > .portal-site-footer {
     margin-top: 20px;
   }
 
   .portal-shell:has(.calm-home) .calm-toolbar-row {
-    position: absolute;
-    top: var(--portal-chrome-top, 26px);
-    right: 48px;
+    position: static;
+    top: auto;
+    right: auto;
     margin: 0;
-    min-height: 0;
-    z-index: 2;
+    padding: 18px 0 0;
+    min-height: 44px;
+    z-index: auto;
   }
 
   .portal-shell:has(.calm-home) .calm-toolbar {
-    min-height: 0;
+    min-height: 44px;
   }
 
   .portal-shell:has(.calm-sidebar):not(:has(.calm-home)):not(:has(.assigned-pro-page)):not(:has(.calm-match))

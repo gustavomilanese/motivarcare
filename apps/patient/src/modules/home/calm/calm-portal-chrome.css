@@ -1,0 +1,71 @@
+/* Chrome del portal nuevo sobre superficies Ronda 2.
+   Mata estética violeta/Inter de legacy + mobile-portal-flat cuando hay Calm. */
+
+.portal-shell:has(.calm-home),
+.portal-shell:has(.calm-match),
+.portal-shell:has(.sessions-calm),
+.portal-shell:has(.package-hire),
+.portal-shell:has(.reserve-flow),
+.portal-shell:has(.diary-calm),
+.portal-shell:has(.wellbeing-calm),
+.portal-shell:has(.assigned-pro-page) {
+  --brand: var(--verde-medio, #2f6b51);
+  --brand-2: var(--bosque-2, #2a5543);
+  --mobile-canvas: var(--crema, #f5f3eb);
+  --mobile-text-primary: var(--tinta, #1b2a23);
+  --mobile-text-secondary: var(--tinta-suave, #5d6a63);
+  --portal-radius: var(--rm, 18px);
+  --portal-surface: var(--superficie, #fff);
+  background: var(--crema, #f5f3eb);
+  color: var(--tinta, #1b2a23);
+  font-family: var(--sans, "Manrope", system-ui, sans-serif);
+}
+
+.portal-shell:has(.calm-home) .portal-main,
+.portal-shell:has(.calm-match) .portal-main,
+.portal-shell:has(.sessions-calm) .portal-main,
+.portal-shell:has(.package-hire) .portal-main,
+.portal-shell:has(.reserve-flow) .portal-main,
+.portal-shell:has(.diary-calm) .portal-main,
+.portal-shell:has(.wellbeing-calm) .portal-main,
+.portal-shell:has(.assigned-pro-page) .portal-main {
+  background: transparent;
+}
+
+.portal-shell:has(.calm-home) .portal-main-content,
+.portal-shell:has(.calm-match) .portal-main-content,
+.portal-shell:has(.sessions-calm) .portal-main-content,
+.portal-shell:has(.package-hire) .portal-main-content,
+.portal-shell:has(.reserve-flow) .portal-main-content,
+.portal-shell:has(.diary-calm) .portal-main-content,
+.portal-shell:has(.wellbeing-calm) .portal-main-content,
+.portal-shell:has(.assigned-pro-page) .portal-main-content {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1080px) {
+  .portal-shell:has(.calm-home),
+  .portal-shell:has(.calm-match),
+  .portal-shell:has(.sessions-calm),
+  .portal-shell:has(.package-hire),
+  .portal-shell:has(.reserve-flow),
+  .portal-shell:has(.diary-calm),
+  .portal-shell:has(.wellbeing-calm),
+  .portal-shell:has(.assigned-pro-page) {
+    padding: 0;
+    max-width: none;
+    background: var(--crema, #f5f3eb);
+  }
+
+  .portal-shell.portal-shell--site-footer:has(.calm-home) > .portal-site-footer,
+  .portal-shell.portal-shell--site-footer:has(.calm-match) > .portal-site-footer,
+  .portal-shell.portal-shell--site-footer:has(.sessions-calm) > .portal-site-footer,
+  .portal-shell.portal-shell--site-footer:has(.diary-calm) > .portal-site-footer,
+  .portal-shell.portal-shell--site-footer:has(.wellbeing-calm) > .portal-site-footer {
+    background: var(--crema, #f5f3eb);
+    border-top-color: var(--linea, #e2dfd3);
+    color: var(--tinta-suave, #5d6a63);
+  }
+}

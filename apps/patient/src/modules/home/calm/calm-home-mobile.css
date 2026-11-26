@@ -212,9 +212,9 @@
     justify-content: center;
   }
 
-  /* El pie + tab bar ya dan el aire inferior; no sumar ~96px vacíos tras el mood. */
+  /* Mock `.cuerpo-tel`: padding 8px 18px 0; chrome arriba aparte. */
   .calm-home {
-    padding: 8px 10px 6px;
+    padding: 8px 18px 6px;
   }
 
   .portal-shell.portal-shell--site-footer:has(.calm-home) > .portal-site-footer {
@@ -222,7 +222,8 @@
   }
 
   .calm-toolbar-row {
-    padding: 0 2px;
-    margin-bottom: 10px;
+    padding: 0;
+    margin: 0 0 4px;
+    min-height: 44px;
   }
 }
