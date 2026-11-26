@@ -5,7 +5,7 @@ import type { Booking, Professional } from "../../app/types";
 import { CalmPersonHit } from "./CalmPersonHit";
 import { CalmSessionRescheduleButton } from "./CalmSessionRescheduleButton";
 import {
-  formatClock,
+  formatClockEq,
   formatWeekdayDate,
   isSameZonedDay,
   sessionChipLabel,
@@ -92,7 +92,8 @@ export function CalmSessionCard(props: {
 
   const timing = sessionTiming(booking.startsAt, booking.endsAt, now, timeZone);
   const sameDay = isSameZonedDay(new Date(booking.startsAt), now, timeZone);
-  const clock = formatClock(booking.startsAt, timeZone, language);
+  /* Mock `.cuando`: `Hoy, 18:00` (24h). */
+  const clock = formatClockEq(booking.startsAt, timeZone);
   const minutes = sessionLengthMinutes(booking.startsAt, booking.endsAt);
   const joinUrl = bookingJoinUrl(booking);
   const name = professionalAccessibleName(professional);
@@ -168,7 +169,15 @@ export function CalmSessionCard(props: {
             onBlocked={setRescheduleNotice}
           />
           {isMobilePortal ? null : (
-            <DeviceTestLink language={language} className="calm-text-link calm-session-av-test" />
+            <DeviceTestLink
+              language={language}
+              className="calm-text-link calm-session-av-test"
+              label={t(language, {
+                es: "Probar cámara",
+                en: "Test camera",
+                pt: "Testar câmera"
+              })}
+            />
           )}
         </div>
       </div>

@@ -84,6 +84,7 @@ export function CalmPro2Card(props: {
   const pills = resolvePro2SpecialtyPills({
     specialties: props.professional.specialties,
     approach: props.professional.approach,
+    excludeTitle: props.professional.title,
     limit: 3
   });
   const showShare = shouldShowPro2ShareHowGoing({

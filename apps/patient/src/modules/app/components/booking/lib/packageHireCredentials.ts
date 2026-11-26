@@ -45,12 +45,10 @@ export function packageHireSpecialtyPills(professional: {
   specialties?: string[];
   approach?: string | null;
 }): string[] {
-  const title = professional.title?.trim().toLowerCase() ?? "";
   return resolvePro2SpecialtyPills({
     specialties: professional.specialties,
     approach: professional.approach,
-    limit: 6
-  })
-    .filter((pill) => pill.toLowerCase() !== title)
-    .slice(0, 3);
+    excludeTitle: professional.title,
+    limit: 3
+  });
 }

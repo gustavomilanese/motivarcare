@@ -1,5 +1,5 @@
 import { type AppLanguage, textByLanguage, type LocalizedText } from "@therapy/i18n-config";
-import { formatClock, formatClockEq } from "./calmHomeFormat";
+import { formatClockEq } from "./calmHomeFormat";
 
 function t(language: AppLanguage, values: LocalizedText): string {
   return textByLanguage(language, values);
@@ -173,7 +173,7 @@ export function buildCalmWeekStrip(input: {
     }
 
     if (daySlots.length === 1) {
-      const clock = formatClock(daySlots[0]!.startsAt, input.timeZone, input.language);
+      const clock = formatClockEq(daySlots[0]!.startsAt, input.timeZone);
       events.push({
         kind: "free",
         label: t(input.language, {

@@ -19,4 +19,16 @@ describe("resolvePro2SpecialtyPills", () => {
       })
     ).toEqual(["Ansiedad", "TCC"]);
   });
+
+  it("excludes the profession title from pills", () => {
+    expect(
+      resolvePro2SpecialtyPills({
+        specialties: ["Psicólogo", "Ansiedad"],
+        approach: "TCC",
+        excludeTitle: "Psicólogo",
+        limit: 3
+      })
+    ).toEqual(["Ansiedad", "TCC"]);
+  });
 });
+

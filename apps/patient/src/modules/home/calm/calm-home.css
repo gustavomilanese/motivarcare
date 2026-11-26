@@ -442,7 +442,7 @@
 
 .calm-session-clock,
 .calm-session-meta,
-.calm-person span,
+.calm-person__meta,
 .calm-message-head span,
 .calm-message-body,
 .calm-balance-kicker,
@@ -455,9 +455,11 @@
 
 .calm-session-meta {
   margin: 8px 0 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
+  font: 600 16px/1.5 var(--sans);
+  color: var(--tinta-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .calm-person {
@@ -493,8 +495,16 @@
   min-width: 0;
 }
 
+/* Mock `.peq` bajo el nombre en `.con`. */
 .calm-person__meta {
+  display: block;
   min-width: 0;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tinta-suave);
 }
 
 /* Evita button:hover global (#f8fbff) que blanquea toda la fila. */
@@ -544,23 +554,19 @@
   background: var(--salvia);
 }
 
+.calm-person__hit strong,
 .calm-person strong {
   display: block;
   color: var(--bosque);
   font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .calm-message-head strong {
   display: block;
   color: var(--bosque);
   font-size: 15px;
-}
-
-.calm-person span {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
 }
 
 .calm-message-head span {

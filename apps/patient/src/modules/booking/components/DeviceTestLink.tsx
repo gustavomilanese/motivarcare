@@ -7,7 +7,12 @@ function t(language: AppLanguage, values: LocalizedText): string {
 }
 
 /** Abre la prueba local de cámara y micrófono. */
-export function DeviceTestLink(props: { language: AppLanguage; className?: string }) {
+export function DeviceTestLink(props: {
+  language: AppLanguage;
+  className?: string;
+  /** Override (Ronda 2 sesión: «Probar cámara»). */
+  label?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -17,11 +22,12 @@ export function DeviceTestLink(props: { language: AppLanguage; className?: strin
         className={props.className ?? "calm-text-link calm-session-av-test"}
         onClick={() => setOpen(true)}
       >
-        {t(props.language, {
-          es: "Probar cámara y micrófono",
-          en: "Test camera and microphone",
-          pt: "Testar câmera e microfone"
-        })}
+        {props.label ??
+          t(props.language, {
+            es: "Probar cámara y micrófono",
+            en: "Test camera and microphone",
+            pt: "Testar câmera e microfone"
+          })}
       </button>
       <DeviceTestModal language={props.language} open={open} onClose={() => setOpen(false)} />
     </>
