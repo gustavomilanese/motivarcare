@@ -1,4 +1,5 @@
 import { type AppLanguage, type LocalizedText, textByLanguage } from "@therapy/i18n-config";
+import { resolvePro2SpecialtyPills } from "../../../../home/calm/lib/pro2SpecialtyPills";
 
 function t(language: AppLanguage, values: LocalizedText): string {
   return textByLanguage(language, values);
@@ -38,15 +39,18 @@ export function packageHireCredentialsLine(
   return parts.join(" · ");
 }
 
+/** Pastillas del resumen hire / reserve — split, sin título, máx. 3. */
 export function packageHireSpecialtyPills(professional: {
+  title?: string | null;
   specialties?: string[];
   approach?: string | null;
 }): string[] {
-  const fromSpecs = (professional.specialties ?? []).map((s) => s.trim()).filter(Boolean);
-  const approach = professional.approach?.trim() ?? "";
-  const pills = [...fromSpecs];
-  if (approach && !pills.some((p) => p.toLowerCase() === approach.toLowerCase())) {
-    pills.push(approach);
-  }
-  return pills.slice(0, 4);
+  const title = professional.title?.trim().toLowerCase() ?? "";
+  return resolvePro2SpecialtyPills({
+    specialties: professional.specialties,
+    approach: professional.approach,
+    limit: 6
+  })
+    .filter((pill) => pill.toLowerCase() !== title)
+    .slice(0, 3);
 }

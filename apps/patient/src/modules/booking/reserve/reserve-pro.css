@@ -6,6 +6,9 @@
   border-radius: var(--rg, 24px);
   background: var(--superficie, #fff);
   border: 1px solid var(--linea, #e2dfd3);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .reserve-pro--tel {
@@ -104,16 +107,33 @@
 
 .reserve-pro-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.reserve-pro-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .reserve-pro-pill {
+  flex: 0 0 auto;
+  display: block;
+  box-sizing: border-box;
+  max-width: 11.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
   padding: 5px 10px;
   border-radius: var(--radio-pildora, 99px);
-  background: var(--bosque-claro, #eaf1ec);
+  background: var(--menta, #e7f1ea);
   color: var(--bosque, #1e4033);
 }
 

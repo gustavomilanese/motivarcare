@@ -97,8 +97,8 @@ export function CalmSessionCard(props: {
   const joinUrl = bookingJoinUrl(booking);
   const name = professionalAccessibleName(professional);
   const given = professionalFirstName(professional);
-  const specialtyLabel = professional.specialties.filter(Boolean).join(", ");
-  const meta = [professional.title, specialtyLabel].filter(Boolean).join(" · ");
+  /* Mock `.con .peq`: solo la profesión (p. ej. «Psicóloga clínica»). */
+  const meta = professional.title.trim() || null;
   return (
     <article className="calm-card calm-session" data-tour="patient-tour-bookings">
       <svg className="calm-session-blob" viewBox="0 0 500 520" aria-hidden="true">
