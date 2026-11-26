@@ -1,0 +1,265 @@
+/* Tarjeta pro2 — Ronda 2 lámina 1/2. Una sola card: pro + mensaje + sesiones + CTAs. */
+
+.calm-pro2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+
+.calm-pro2-profile {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radio-pildora, 99px);
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--verde-medio);
+  cursor: pointer;
+}
+
+.calm-pro2-profile svg {
+  flex: none;
+}
+
+.calm-pro2-cab {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-right: 96px;
+  min-width: 0;
+}
+
+.calm-pro2-cab > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.calm-pro2-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: var(--salvia);
+  filter: saturate(0.85);
+}
+
+.calm-pro2-label {
+  font-size: 13px;
+  color: var(--tinta-tenue);
+}
+
+.calm-pro2-cab b {
+  font-size: 17px;
+  color: var(--bosque);
+  line-height: 1.25;
+}
+
+.calm-pro2-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.calm-pro2-rating em {
+  color: var(--amarillo);
+  font-style: normal;
+}
+
+.calm-pro2-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.calm-pro2-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font: 700 12.5px/1 var(--sans);
+  padding: 7px 11px;
+  border-radius: var(--radio-pildora, 99px);
+  background: var(--menta);
+  color: var(--bosque);
+  white-space: nowrap;
+}
+
+.calm-pro2-credentials {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.calm-pro2-credentials svg {
+  flex: none;
+  color: var(--verde-medio);
+  margin-top: 1px;
+}
+
+.calm-pro2-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--linea);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.calm-pro2-note i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--amarillo-suave);
+  color: var(--bosque);
+  font: italic 700 12px/20px var(--serif);
+  text-align: center;
+}
+
+.calm-pro2-note b {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.calm-pro2-disponibles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linea);
+}
+
+.calm-pro2-et {
+  font: 700 11px/1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-medio);
+}
+
+.calm-pro2-fila-disp {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.calm-pro2-fila-disp b {
+  font: 600 26px/1 var(--serif);
+  color: var(--bosque);
+}
+
+.calm-pro2-fila-disp .calm-dots {
+  margin-left: auto;
+  align-self: center;
+}
+
+.calm-pro2-buy {
+  align-self: flex-start;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+  margin-top: 8px;
+  border-radius: var(--radio-pildora, 99px);
+}
+
+.calm-pro2-botones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.calm-pro2-botones .calm-btn {
+  padding: 0 18px;
+  border-radius: var(--radio-pildora, 99px);
+}
+
+.calm-pro2-botones .calm-btn svg {
+  flex: none;
+}
+
+@media (max-width: 1080px) {
+  .calm-pro2 {
+    padding: 16px 16px 18px;
+    gap: 12px;
+  }
+
+  .calm-pro2-profile {
+    top: 14px;
+    right: 14px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .calm-pro2-cab {
+    padding-right: 88px;
+  }
+
+  .calm-pro2-cab b {
+    font-size: 16px;
+  }
+
+  .calm-pro2-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .calm-pro2-chip {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .calm-pro2-credentials {
+    font-size: 13px;
+  }
+
+  .calm-pro2-note {
+    margin-top: 6px;
+    padding-top: 16px;
+    font-size: 13.5px;
+  }
+
+  .calm-pro2-disponibles {
+    margin-top: 6px;
+    padding-top: 16px;
+  }
+
+  .calm-pro2-botones {
+    margin-top: 12px;
+  }
+
+  .calm-pro2-botones .calm-btn {
+    flex: 1;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}

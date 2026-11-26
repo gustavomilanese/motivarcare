@@ -1,0 +1,97 @@
+.reserve-days-hint {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-days-status {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  color: var(--tinta-suave, #5d6a63);
+}
+
+.reserve-lista-dias {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.reserve-dia-sec {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--linea, #e2dfd3);
+}
+
+.reserve-dia-cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.reserve-dia-cab b {
+  font: 560 20px/1.2 var(--serif, "Fraunces", Georgia, serif);
+  font-variation-settings: "SOFT" 60;
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-grilla--tel .reserve-dia-cab b {
+  font-size: 16px;
+}
+
+.reserve-dia-tenue {
+  font-size: 13px;
+  color: var(--tinta-tenue, #8a958f);
+  font-weight: 600;
+}
+
+.reserve-horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reserve-flow button.reserve-horario {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 84px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--linea, #e2dfd3);
+  background: var(--superficie, #fff);
+  color: var(--bosque, #1e4033);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reserve-flow button.reserve-horario.is-elegido {
+  background: var(--bosque, #1e4033);
+  color: var(--crema, #f5f3eb);
+  border-style: solid;
+  border-color: var(--bosque, #1e4033);
+}
+
+.reserve-flow button.reserve-horario.is-actual {
+  background: var(--salvia, #d6e7dc);
+  border-style: solid;
+  border-color: transparent;
+  cursor: default;
+}
+
+.reserve-flow button.reserve-horario.is-actual small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reserve-flow .reserve-grilla--tel button.reserve-horario {
+  min-width: 70px;
+  padding: 10px 12px;
+  font-size: 14.5px;
+}

@@ -1,0 +1,45 @@
+.reserve-aviso-24 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--rg, 24px);
+  border: 1.5px solid var(--amarillo, #f5c33b);
+  background: var(--superficie, #fff);
+}
+
+.reserve-aviso-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--amarillo-suave, #fbe9b0);
+  color: var(--bosque, #1e4033);
+  display: grid;
+  place-items: center;
+}
+
+.reserve-aviso-24 b {
+  font: 560 19px/1.25 var(--serif, "Fraunces", Georgia, serif);
+  font-variation-settings: "SOFT" 60;
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-aviso-24 p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--tinta-suave, #5d6a63);
+}
+
+.reserve-aviso-24 a.reserve-aviso-soporte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: var(--radio-pildora, 99px);
+  border: 1.5px solid var(--bosque, #1e4033);
+  color: var(--bosque, #1e4033);
+  font-weight: 700;
+  text-decoration: none;
+}

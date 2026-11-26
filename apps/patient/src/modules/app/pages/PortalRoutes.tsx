@@ -214,7 +214,7 @@ export function PortalRoutes(props: {
     props.navigate("/matching?changeProfessional=1");
   };
 
-  /** Matching → assign → home. Compra / prueba se sugieren en Inicio. */
+  /** Matching → assign → lámina 7 (elegí tu paquete). */
   const completeMatchingAssignment = useCallback(
     async (payload: { professionalId: string; professionalName: string }, options?: { changeMode?: boolean }) => {
       if (
@@ -258,7 +258,7 @@ export function PortalRoutes(props: {
         assignedProfessionalName: payload.professionalName,
         activeChatProfessionalId: payload.professionalId
       }));
-      props.navigate("/", { replace: true });
+      props.navigate("/sessions?flow=checkout&source=matching", { replace: true });
     },
     [
       props.navigate,
@@ -348,6 +348,7 @@ export function PortalRoutes(props: {
                       assignedProfessionalName: professionalName,
                       activeChatProfessionalId: professionalId
                     }));
+                    props.navigate("/sessions?flow=checkout&source=home", { replace: true });
                   }}
                   onNavigateToChangeProfessional={navigateToChangeProfessional}
                   showPatientGoogleCalendarReconnectCta={props.showPatientGoogleCalendarReconnectCta}

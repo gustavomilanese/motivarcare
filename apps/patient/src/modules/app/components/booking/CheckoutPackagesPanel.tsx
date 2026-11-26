@@ -1,3 +1,4 @@
+import { type ReactNode, type SyntheticEvent } from "react";
 import {
   replaceTemplate,
   textByLanguage,
@@ -20,7 +21,11 @@ import {
 import type { PackagePlan } from "../../types";
 import { PatientResidencyConfirm } from "../PatientResidencyConfirm";
 import { CalmPayChoice } from "./HowToPay";
+import { PackageHireChoice } from "./PackageHireChoice";
+import type { PackageHirePro } from "./PackageHireProSummary";
+import { PackageHireShell } from "./PackageHireShell";
 import { buildCalmPayOptions } from "./buildCalmPayOptions";
+import type { PayChoice } from "./payChoice";
 import { calmGivenName } from "../../../home/calm/calmHomeFormat";
 
 function t(language: AppLanguage, values: LocalizedText): string {
@@ -52,10 +57,15 @@ export function CheckoutPackagesPanel(props: {
   hideChrome?: boolean;
   /** Paso “elegí cómo pagar”: una sesión o un paquete, con el precio publicado. */
   variant?: "calm";
+  /** Lámina 7: shell Volver + radios + resumen pro (sin chrome de Sesiones). */
+  presentation?: "hire" | "embedded";
   professionalName?: string | null;
   professionalFirstName?: string | null;
   professionalLastName?: string | null;
+  hireProfessional?: PackageHirePro | null;
+  preferInitialMeeting?: boolean;
   slotLabel?: string | null;
+  onImageFallback?: (event: SyntheticEvent<HTMLImageElement>) => void;
 }) {
   const isMobilePortal = useMobilePortal();
   const payBlocked = Boolean(props.needsResidencyConfirm) || Boolean(props.paymentLoading);
@@ -75,24 +85,106 @@ export function CheckoutPackagesPanel(props: {
     pt: "Comprar sessoes individuais"
   });
 
+  const givenNameForCalm = props.professionalName
+    ? calmGivenName({
+        fullName: props.professionalName,
+        firstName: props.professionalFirstName ?? undefined,
+        lastName: props.professionalLastName ?? undefined
+      })
+    : "";
+
+  if (props.presentation === "hire") {
+    const hireShell = (body: ReactNode) => (
+      <PackageHireShell
+        backLabel={t(props.language, { es: "Volver", en: "Back", pt: "Voltar" })}
+        onBack={props.onClose}
+      >
+        {body}
+      </PackageHireShell>
+    );
+
+    if (props.packagesLoading || !props.pricingReady) {
+      return hireShell(
+        <div className="package-hire-cuerpo">
+          <div className="package-hire-main">
+            <h1 className="package-hire-t1">
+              {t(props.language, { es: "Elegí tu ", en: "Choose your ", pt: "Escolha seu " })}
+              <em>{t(props.language, { es: "paquete.", en: "package.", pt: "pacote." })}</em>
+            </h1>
+            <PackageCatalogLoading language={props.language} />
+          </div>
+        </div>
+      );
+    }
+
+    if (!props.hireProfessional) {
+      return hireShell(
+        <div className="package-hire-cuerpo">
+          <div className="package-hire-main">
+            <h1 className="package-hire-t1">
+              {t(props.language, { es: "Elegí tu ", en: "Choose your ", pt: "Escolha seu " })}
+              <em>{t(props.language, { es: "paquete.", en: "package.", pt: "pacote." })}</em>
+            </h1>
+            <PackageChooseProfessionalCta language={props.language} onClick={props.onRequireProfessional} />
+          </div>
+        </div>
+      );
+    }
+  }
+
   if (props.variant === "calm" && props.pricingReady && !props.packagesLoading && (bundlePlans.length > 0 || canIndividualCta)) {
+    const preferInitialMeeting = props.preferInitialMeeting ?? props.presentation === "hire";
     const options = buildCalmPayOptions({
       language: props.language,
       plans: props.packagePlans,
       featuredId: props.featuredPackageId,
       unitPriceMajor: canIndividualCta ? props.unitPriceMajor : null,
-      givenName: props.professionalName
-        ? calmGivenName({
-            fullName: props.professionalName,
-            firstName: props.professionalFirstName ?? undefined,
-            lastName: props.professionalLastName ?? undefined
-          })
-        : "",
+      givenName: givenNameForCalm,
       currency: props.currency,
       fxRates: props.fxRates,
-      residencyCountry: props.residencyCountry
+      residencyCountry: props.residencyCountry,
+      preferInitialMeeting
     });
     if (options.length > 0) {
+      const notice =
+        props.needsResidencyConfirm ? (
+          <PatientResidencyConfirm
+            language={props.language}
+            currentIso={props.residencyCountry}
+            saving={props.residencySaving}
+            onConfirm={(iso) => props.onConfirmResidency?.(iso)}
+          />
+        ) : props.paymentError ? (
+          <p className="error-text" role="alert">{props.paymentError}</p>
+        ) : null;
+      const onContinue = (choice: PayChoice) => {
+        if (payBlocked) return;
+        if (choice.kind === "discount") return;
+        if (choice.kind === "individual") {
+          props.onIndividualPurchase();
+          return;
+        }
+        const plan = props.packagePlans.find((item) => item.id === choice.planId);
+        if (plan) props.onSelectPlan(plan);
+      };
+
+      if (props.presentation === "hire" && props.hireProfessional) {
+        return (
+          <PackageHireChoice
+            language={props.language}
+            options={options}
+            professional={props.hireProfessional}
+            givenName={givenNameForCalm}
+            currencyCode={props.currency}
+            blocked={payBlocked}
+            notice={notice}
+            onContinue={onContinue}
+            onBack={props.onClose}
+            onImageFallback={props.onImageFallback ?? (() => undefined)}
+          />
+        );
+      }
+
       return (
         <div className="calm-pay-wrap">
           <CalmPayChoice
@@ -100,30 +192,33 @@ export function CheckoutPackagesPanel(props: {
             options={options}
             slotLabel={props.slotLabel ?? null}
             blocked={payBlocked}
-            notice={
-              props.needsResidencyConfirm ? (
-                <PatientResidencyConfirm
-                  language={props.language}
-                  currentIso={props.residencyCountry}
-                  saving={props.residencySaving}
-                  onConfirm={(iso) => props.onConfirmResidency?.(iso)}
-                />
-              ) : props.paymentError ? (
-                <p className="error-text" role="alert">{props.paymentError}</p>
-              ) : null
-            }
-            onContinue={(choice) => {
-              if (payBlocked) return;
-              if (choice.kind === "individual") {
-                props.onIndividualPurchase();
-                return;
-              }
-              const plan = props.packagePlans.find((item) => item.id === choice.planId);
-              if (plan) props.onSelectPlan(plan);
-            }}
+            notice={notice}
+            onContinue={onContinue}
             onClose={props.onClose}
           />
         </div>
+      );
+    }
+
+    if (props.presentation === "hire") {
+      return (
+        <PackageHireShell
+          backLabel={t(props.language, { es: "Volver", en: "Back", pt: "Voltar" })}
+          onBack={props.onClose}
+        >
+          <div className="package-hire-cuerpo">
+            <div className="package-hire-main">
+              <h1 className="package-hire-t1">
+                {t(props.language, { es: "Elegí tu ", en: "Choose your ", pt: "Escolha seu " })}
+                <em>{t(props.language, { es: "paquete.", en: "package.", pt: "pacote." })}</em>
+              </h1>
+              <PackageCatalogError
+                language={props.language}
+                variant={props.pricingReady ? "published" : "catalog"}
+              />
+            </div>
+          </div>
+        </PackageHireShell>
       );
     }
   }

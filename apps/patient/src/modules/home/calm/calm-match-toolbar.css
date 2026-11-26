@@ -1,0 +1,366 @@
+/* Matching Ronda 2 — barra filtrar/ordenar + paneles + tarjeta-pro polish. */
+
+.calm-match-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.calm-match-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.calm-match-filtro-wrap,
+.calm-match-orden-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calm-match-orden-wrap {
+  margin-left: auto;
+}
+
+.calm-match-filtro,
+.calm-match-respuestas,
+.calm-match-orden-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radio-pildora, 99px);
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  color: var(--bosque);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calm-match-filtro b {
+  font-weight: 800;
+}
+
+.calm-match-filtro svg,
+.calm-match-orden-pill svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(90deg);
+}
+
+.calm-match-et-orden {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.calm-match-el-orden {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.calm-match-orden-pill.is-on {
+  background: var(--salvia);
+  border-color: var(--bosque);
+  font-weight: 800;
+}
+
+.calm-match-cuenta {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--tinta-suave);
+}
+
+.calm-match-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(320px, 86vw);
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra, 0 30px 60px -28px rgba(20, 41, 31, 0.45));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(70vh, 520px);
+  overflow: auto;
+}
+
+.calm-match-orden-wrap .calm-match-menu {
+  left: auto;
+  right: 0;
+}
+
+.calm-match-menu-tit {
+  font: 700 11px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+  padding: 4px 8px 8px;
+}
+
+.calm-match-sep {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 8px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tinta-tenue);
+}
+
+.calm-match-op {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--tinta);
+  font: inherit;
+}
+
+.calm-match-op:hover,
+.calm-match-op:focus-visible {
+  background: var(--menta);
+}
+
+.calm-match-op.is-on {
+  background: var(--menta);
+}
+
+.calm-match-op b {
+  display: block;
+  color: var(--bosque);
+  font-size: 14.5px;
+}
+
+.calm-match-op small {
+  display: block;
+  margin-top: 2px;
+  color: var(--tinta-suave);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.calm-match-radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--tinta-tenue);
+  box-sizing: border-box;
+}
+
+.calm-match-op.is-on .calm-match-radio {
+  border-color: var(--bosque);
+  box-shadow: inset 0 0 0 4px var(--bosque);
+}
+
+.calm-match-nota {
+  margin: 8px 0 0;
+  padding: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--tinta-suave);
+}
+
+.calm-match-rest-sep {
+  margin: 18px 0 10px;
+  font: 700 12px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+/* Panel pleno mobile */
+.calm-match-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: var(--crema);
+}
+
+.calm-match-panel-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--linea);
+  background: var(--superficie);
+}
+
+.calm-match-panel-cab b {
+  color: var(--bosque);
+  font-size: 17px;
+}
+
+.calm-match-panel-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  display: grid;
+  place-items: center;
+  color: var(--bosque);
+  cursor: pointer;
+}
+
+.calm-match-panel-cuerpo {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 14px 24px;
+}
+
+.calm-match-panel-cuerpo .calm-match-menu {
+  position: static;
+  width: auto;
+  max-height: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.calm-match-panel-pie {
+  padding: 14px 18px 28px;
+  background: var(--superficie);
+  border-top: 1px solid var(--linea);
+}
+
+.calm-intake-summary--panel {
+  position: static;
+  width: auto;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  padding: 8px 4px;
+}
+
+/* Tarjeta-pro */
+.patient-therapist-card--calm .calm-pro-layout {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.patient-therapist-card--calm .calm-pro-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.patient-therapist-card--calm .calm-pro-name-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.patient-therapist-card--calm .calm-pro-esp {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.patient-therapist-card--calm .calm-pro-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.patient-therapist-card--calm .calm-pro-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: var(--radio-pildora, 99px);
+  background: var(--menta);
+  color: var(--bosque);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.patient-therapist-card--calm .calm-pro-pill.is-match {
+  background: var(--salvia);
+}
+
+.patient-therapist-card--calm .calm-pro-bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.patient-therapist-card--calm .calm-pro-cred {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.patient-therapist-card--calm .calm-pro-cred svg {
+  color: var(--verde-medio);
+  flex: none;
+}
+
+.patient-therapist-card--calm .calm-pro-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.patient-therapist-card--calm .calm-pro-years {
+  color: var(--tinta-suave);
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  .calm-match-orden-wrap {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .calm-match-barra {
+    gap: 8px;
+  }
+
+  .patient-therapist-card--calm .calm-pro-layout {
+    gap: 12px;
+  }
+
+  .patient-therapist-card--calm .calm-pro-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,47 @@
+/* Tokens Ronda 2 / design system 0.1 — https://motivarcare.github.io/app-usuario/ronda-2.html
+   Usar bajo superficies .calm-* / .ronda2-*. No inventar hex ni radios. */
+
+.ronda2-tokens,
+.calm-home,
+.calm-match,
+.sessions-calm,
+.package-hire,
+.reserve-flow {
+  --crema: #f5f3eb;
+  --superficie: #ffffff;
+  --tinta: #1b2a23;
+  --tinta-suave: #5d6a63;
+  --tinta-tenue: #8a958f;
+  --linea: #e2dfd3;
+  --bosque: #1e4033;
+  --bosque-2: #2a5543;
+  --verde-medio: #2f6b51;
+  --bosque-claro: #eaf1ec;
+  --salvia: #d6e7dc;
+  --salvia-fuerte: #9fc9ae;
+  --menta: #e7f1ea;
+  --lima: #e6edc4;
+  --lima-fuerte: #c8d98a;
+  --lima-suave: #f2f5e0;
+  --amarillo: #f5c33b;
+  --amarillo-suave: #fbe9b0;
+  --animo-1: #1e4033;
+  --animo-2: #2f6b51;
+  --animo-3: #f5c33b;
+  --animo-4: #a9cf54;
+  --animo-5: #4fa86a;
+  --e1: #1e4033;
+  --e2: #2f6b51;
+  --e3: #5e9677;
+  --e4: #8dba9e;
+  --e5: #b7cf95;
+  --rg: 24px;
+  --rm: 18px;
+  --rc: 10px;
+  --radio: var(--rm);
+  --radio-grande: var(--rg);
+  --radio-pildora: 99px;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --sombra: 0 30px 60px -28px rgba(20, 41, 31, 0.45);
+}

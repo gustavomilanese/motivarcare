@@ -1445,10 +1445,17 @@ export function HomePage(props: {
         professional={homeBookingProfessional}
         photoUrl={homeBookingProfessional ? props.professionalPhotoMap[homeBookingProfessional.id] ?? null : null}
         creditsRemaining={props.state.subscription.creditsRemaining}
+        packageSize={props.state.subscription.creditsTotal}
+        trialRebook={canRebookPaidTrial}
+        currency={props.currency}
+        fxRates={props.fxRates}
+        residencyCountry={props.state.profileResidencyCountry}
         bookings={props.state.bookings}
         preferredStartsAt={homeBookingPreferredStartsAt}
         onClose={closeHomeBooking}
         onConfirm={props.onConfirmBooking}
+        onNeedPayment={() => props.onNavigateToSessionsCheckout()}
+        onBuyMore={() => props.onNavigateToSessionsCheckout()}
         onImageFallback={props.onImageFallback}
       />
 

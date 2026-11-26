@@ -103,7 +103,8 @@
 }
 
 @media (max-width: 1080px) {
-  .calm-home[data-calm-case="assigned"] .calm-lead--desktop-only {
+  .calm-home[data-calm-case="assigned"] .calm-lead--desktop-only,
+  .calm-home[data-calm-case="upcoming"] .calm-lead--desktop-only {
     display: none;
   }
 
@@ -111,19 +112,12 @@
     display: none;
   }
 
-  .calm-home[data-calm-case="assigned"] .calm-side,
-  .calm-home[data-calm-case="upcoming"] .calm-side {
-    display: none;
-  }
-
+  /* Ronda 2 tel: pro2 va debajo de la sesión (misma columna, no ocultar). */
   .calm-home[data-calm-case="assigned"] .calm-top,
   .calm-home[data-calm-case="upcoming"] .calm-top {
     grid-template-columns: 1fr;
   }
 
-  .calm-home[data-calm-case="assigned"] .calm-agenda {
-    display: none;
-  }
 
   .calm-between--phone-compact .calm-between-head,
   .calm-between--phone-compact .calm-week,

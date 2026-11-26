@@ -1,13 +1,18 @@
 export type PayChoice =
   | { kind: "plan"; planId: string }
-  | { kind: "individual" };
+  | { kind: "individual" }
+  | { kind: "discount" };
 
-/** El paquete destacado queda elegido. Si no hay paquetes, queda la sesión suelta. */
+/** Primera vez / hire: encuentro inicial. Si no, el paquete destacado. */
 export function defaultPayChoice(
   plans: Array<{ id: string; credits: number }>,
   featuredId: string | null,
-  allowIndividual: boolean
+  allowIndividual: boolean,
+  options?: { preferInitialMeeting?: boolean }
 ): PayChoice | null {
+  if (options?.preferInitialMeeting && allowIndividual) {
+    return { kind: "individual" };
+  }
   const featured = featuredId
     ? plans.find((plan) => plan.id === featuredId && plan.credits > 1)
     : undefined;
@@ -23,6 +28,7 @@ export function defaultPayChoice(
 export function samePayChoice(left: PayChoice | null, right: PayChoice | null): boolean {
   if (left === right) return true;
   if (!left || !right) return false;
-  if (left.kind === "individual" || right.kind === "individual") return left.kind === right.kind;
+  if (left.kind !== right.kind) return false;
+  if (left.kind === "individual" || left.kind === "discount") return true;
   return left.planId === right.planId;
 }

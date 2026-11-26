@@ -1,0 +1,92 @@
+/* Shell overlay lámina 8. */
+
+.reserve-flow {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--crema, #f5f3eb);
+  color: var(--tinta, #1b2a23);
+  font-family: var(--sans, "Manrope", system-ui, sans-serif);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.reserve-flow-inner {
+  flex: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 28px 40px 48px;
+}
+
+.reserve-flow button.reserve-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bosque, #1e4033);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reserve-grilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.reserve-grilla--tel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 200px;
+}
+
+.reserve-col-izq,
+.reserve-col-der {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.reserve-hold-note,
+.reserve-error {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.reserve-hold-note {
+  color: var(--verde-medio, #2f6b51);
+  font-weight: 600;
+}
+
+.reserve-error {
+  color: #a33;
+}
+
+@media (max-width: 960px) {
+  .reserve-grilla:not(.reserve-grilla--tel) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .reserve-flow-inner {
+    padding: 16px 16px 0;
+  }
+
+  .reserve-flow button.reserve-volver {
+    height: 40px;
+    padding: 0 14px 0 10px;
+    border-radius: var(--radio-pildora, 99px);
+    border: 1px solid var(--linea, #e2dfd3);
+    background: var(--superficie, #fff);
+  }
+}

@@ -15,13 +15,14 @@ export function CalmPayChoice(props: {
   slotLabel: string | null;
   blocked: boolean;
   notice?: ReactNode;
-  onContinue: (choice: PayChoice) => void;
+  onContinue: (choice: Exclude<PayChoice, { kind: "discount" }>) => void;
   onClose: () => void;
 }) {
   const [choice, setChoice] = useState<PayChoice | null>(
     () => props.options.find((option) => option.preferred)?.choice ?? props.options[0]?.choice ?? null
   );
-  const selected = props.options.find((option) => samePayChoice(option.choice, choice)) ?? props.options[0] ?? null;
+  const selected =
+    props.options.find((option) => samePayChoice(option.choice, choice)) ?? props.options[0] ?? null;
 
   return (
     <div className="calm-pay">
@@ -58,13 +59,16 @@ export function CalmPayChoice(props: {
             />
           ))}
         </div>
-        {selected ? (
+        {selected && selected.choice.kind !== "discount" ? (
           <CalmPaySummary
             language={props.language}
             selected={selected}
             slotLabel={props.slotLabel}
             blocked={props.blocked}
-            onContinue={() => props.onContinue(selected.choice)}
+            onContinue={() => {
+              if (selected.choice.kind === "discount") return;
+              props.onContinue(selected.choice);
+            }}
           />
         ) : null}
       </div>

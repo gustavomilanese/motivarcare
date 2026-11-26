@@ -1,0 +1,41 @@
+---
+description: Biblia UI portal paciente — Ronda 2 (componentes y estados). No inventar.
+alwaysApply: true
+---
+
+# Portal paciente · Ronda 2 = biblia
+
+Fuente de verdad (mockups + CSS + estados):
+
+**https://motivarcare.github.io/app-usuario/ronda-2.html**
+
+Repo del HTML: `motivarcare/motivarcare.github.io` → `web/public/app-usuario/ronda-2.html`. Si local y publicado divergen, gana el publicado.
+
+## Obligatorio
+
+- Pantallas Inicio, Elegí profesional, Paquete y Reserva se implementan **como en esa página**. Misma estructura de bloques, mismos textos de caso, mismos estados.
+- Tokens, tipografía, colores, radios, botones, chips, tarjetas e íconos salen de ese HTML (y del design system 0.1 que ya usa). **No inventar** hex, path SVG, radio ni componente “parecido”.
+- En superficies tomadas de Ronda 2, los radios del mock **mandan** (p. ej. pastilla `99px`, cards `--rg` 24) aunque otra regla diga 8px para UI genérica.
+- Si un bloque o estado no está en Ronda 2: **decí que no está y pará**. No improvises.
+
+## Cómo implementar
+
+1. Bajar / leer el HTML de la lámina del caso.
+2. Extraer CSS y markup a componentes React chicos (`packages/ui` o `apps/patient/.../calm|ronda`), CSS por zona — no pegar el monolito entero en un TSX.
+3. Reutilizar el comportamiento / datos que ya existen en el portal (assign, créditos, matching, booking). Solo el look y la composición vienen del mock.
+4. Escritorio y teléfono = **un** componente con layout responsive, no dos implementaciones.
+
+## Estados del caso (resumen)
+
+| # | Pantalla | Variantes |
+|---|---|---|
+| 1–4 | Inicio | Asignado+próxima · sin turnos · sin pro · multi-pro |
+| 5–6 | Elegí profesional | Primera vez · prioridad especialidad (no es filtro) |
+| 7 | Paquete | Primera vez → encuentro inicial default; créditos atados al pro |
+| 8 | Reserva | Primera (pago) · con saldo · reprogramar · bloqueo &lt;24h |
+
+## Anti-patrones
+
+- Copiar Lucide / inventar íconos.
+- Fallback de profesional distinto del vínculo (ver regla patient-professional-bond).
+- Mezclar el look viejo del portal con piezas sueltas de Ronda 2 en la misma pantalla.

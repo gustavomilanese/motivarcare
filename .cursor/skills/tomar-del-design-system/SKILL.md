@@ -19,11 +19,14 @@ Repo `motivarcare/motivarcare.github.io`. Si una copia local y el repo divergen,
 
 | Qué | Dónde |
 |---|---|
+| **Portal paciente · pantallas y componentes (biblia)** | `web/public/app-usuario/ronda-2.html` — https://motivarcare.github.io/app-usuario/ronda-2.html |
 | Spec (color, tipo, radios, íconos, movimiento) | `04-design-system/README.md` — publicado en https://motivarcare.github.io/04-design-system/ |
-| Tokens | los nombres y hex de ese README (`crema`, `bosque`, `salvia`, `amarillo`, …) |
-| Íconos de línea de la app | `web/public/app-usuario/index.html`, símbolos `<symbol id="i-*">` |
+| Tokens | los nombres y hex de ese README / `:root` de ronda-2 (`crema`, `bosque`, `salvia`, `amarillo`, …) |
+| Íconos de línea de la app | `web/public/app-usuario/index.html` / ronda-2, símbolos `<symbol id="i-*">` |
 | Logo, Maca, mancha | los SVG publicados (`web/public/landing/img/maca.svg` y los del design system). Copiá el archivo |
 | Fotos | las del design system, sin recortar ni reencuadrar a ojo |
+
+En el portal paciente, la regla `.cursor/rules/patient-portal-ronda-2.mdc` manda: no inventar UI fuera de Ronda 2.
 
 `MuestraIconos.astro` solo muestra cuatro muestras (Referidos, Contenido, Campañas, Sesión). El menú y la home no salen de ahí.
 

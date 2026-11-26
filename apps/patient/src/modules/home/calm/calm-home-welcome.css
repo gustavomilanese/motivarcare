@@ -1,20 +1,34 @@
 .calm-welcome {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   padding: 28px 32px;
-  border-radius: 24px;
+  border-radius: var(--rg, 24px);
   background: var(--bosque);
-  color: #eaf1ec;
+  color: var(--bosque-claro, #eaf1ec);
+  border: 0;
 }
 
-.calm-welcome-kicker {
+.calm-welcome-chip {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--lima-fuerte, #c8d98a) !important;
+}
+
+.calm-welcome-title {
   margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #c8d98a;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.08;
+  color: var(--crema, #f5f3eb);
+}
+
+.calm-welcome-sub {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(234, 241, 236, 0.78);
+  line-height: 1.45;
 }
 
 .calm-steps {
@@ -71,95 +85,141 @@
   color: rgba(234, 241, 236, 0.8);
 }
 
-.calm-suggested header {
+.calm-suggested {
+  padding: 22px 24px;
+}
+
+.calm-suggested-cab {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.calm-suggested h2 {
+.calm-suggested-cab h2 {
+  margin: 0;
   font-size: 20px;
+  font-family: var(--serif);
+  font-weight: 560;
+  color: var(--bosque);
 }
 
-.calm-suggested header span,
-.calm-suggested-price {
+.calm-suggested-cab span {
+  display: block;
+  margin-top: 2px;
   color: var(--tinta-tenue);
   font-size: 13px;
+}
+
+.calm-suggested-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radio-pildora, 99px);
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--verde-medio);
+  cursor: pointer;
+  flex: none;
 }
 
 .calm-suggested ul {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.calm-suggested li button {
+.calm-sug {
   width: 100%;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 4px;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
   border: 0;
+  border-top: 1px solid var(--linea);
   background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
-  border-radius: 10px;
 }
 
-.calm-suggested li button:hover,
-.calm-suggested li button:focus-visible {
-  background: var(--menta);
+.calm-suggested-cab + ul .calm-sug:first-child,
+.calm-suggested ul li:first-child .calm-sug {
+  border-top: 0;
 }
 
-.calm-suggested img {
-  width: 48px;
-  height: 48px;
+.calm-sug:hover,
+.calm-sug:focus-visible {
+  background: transparent;
+}
+
+.calm-sug img {
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
   flex: none;
+  filter: saturate(0.85);
 }
 
-.calm-suggested-copy {
-  min-width: 0;
+.calm-sug-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
-.calm-suggested-copy b {
+.calm-sug-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calm-sug-top b {
   color: var(--bosque);
-  font-size: 15px;
+  font-size: 15.5px;
 }
 
-.calm-suggested-copy small {
-  color: var(--tinta-suave);
+.calm-sug-meta {
   font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.calm-sug-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.calm-sug-precio {
+  font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.calm-sug-precio b {
+  color: var(--bosque);
 }
 
 .calm-suggested-score {
   flex: none;
-  padding: 4px 8px;
-  border-radius: 999px;
+  padding: 6px 10px;
+  border-radius: var(--radio-pildora, 99px);
   background: var(--lima);
   color: var(--bosque);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-}
-
-.calm-suggested-price {
-  width: 72px;
-  text-align: right;
-  flex: none;
-}
-
-.calm-suggested .calm-text-link {
-  margin-top: 8px;
+  white-space: nowrap;
 }
 
 .calm-slot-row {
@@ -212,6 +272,14 @@
   color: var(--verde-medio);
   font-weight: 700;
   justify-content: center;
+}
+
+.calm-first-session__last-credit {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bosque);
+  line-height: 1.4;
 }
 
 .calm-first-note {

@@ -41,14 +41,23 @@ export function CalmPickFilters(props: {
 export function CalmIntakeSummary(props: {
   language: AppLanguage;
   answers: Record<string, string>;
+  variant?: "rail" | "panel";
 }) {
   const reasons = pieces(props.answers.mainReason);
   const firstTime = (props.answers.previousTherapy ?? "").startsWith("No,");
-  const goal = pieces(props.answers.therapyGoal).slice(0, 2);
+  const approach = pieces(props.answers.preferredApproach ?? props.answers.therapyApproach).slice(0, 2);
+  const modality = pieces(props.answers.sessionFormat ?? props.answers.preferredModality).slice(0, 2);
+  const schedule = pieces(props.answers.preferredSchedule ?? props.answers.availability).slice(0, 2);
+  const budget = (props.answers.budget ?? props.answers.maxBudget ?? "").trim();
+  const typeBits = [
+    ...pieces(props.answers.therapyType),
+    ...approach
+  ].filter((item, index, all) => all.indexOf(item) === index).slice(0, 3);
+  const prefs = [...modality, ...schedule].filter((item, index, all) => all.indexOf(item) === index).slice(0, 3);
 
   return (
-    <aside className="calm-intake-summary">
-      <p>{t(props.language, { es: "Lo que nos contaste", en: "What you told us", pt: "O que voce contou" })}</p>
+    <aside className={`calm-intake-summary${props.variant === "panel" ? " calm-intake-summary--panel" : ""}`}>
+      <p>{t(props.language, { es: "Lo que nos contaste", en: "What you told us", pt: "O que você nos contou" })}</p>
       {reasons.length > 0 ? (
         <div>
           <span>{t(props.language, { es: "Querés trabajar", en: "You want to work on", pt: "Quer trabalhar" })}</span>
@@ -59,29 +68,53 @@ export function CalmIntakeSummary(props: {
           </ul>
         </div>
       ) : null}
-      {firstTime ? (
+      {typeBits.length > 0 ? (
         <div>
-          <span>{t(props.language, { es: "Tu experiencia", en: "Your experience", pt: "Sua experiencia" })}</span>
+          <span>{t(props.language, { es: "Tipo y enfoque", en: "Type and approach", pt: "Tipo e abordagem" })}</span>
           <ul>
-            <li>{t(props.language, { es: "Primera vez en terapia", en: "First time in therapy", pt: "Primeira vez em terapia" })}</li>
-          </ul>
-        </div>
-      ) : null}
-      {goal.length > 0 ? (
-        <div>
-          <span>{t(props.language, { es: "Querés lograr", en: "You want to", pt: "Quer alcancar" })}</span>
-          <ul>
-            {goal.map((item) => (
+            {typeBits.map((item) => (
               <li key={item}>{intakeOptionLabel(props.language, item)}</li>
             ))}
           </ul>
         </div>
       ) : null}
+      {firstTime ? (
+        <div>
+          <span>{t(props.language, { es: "Tu experiencia", en: "Your experience", pt: "Sua experiência" })}</span>
+          <ul>
+            <li>
+              {t(props.language, {
+                es: "Primera vez en terapia",
+                en: "First time in therapy",
+                pt: "Primeira vez em terapia"
+              })}
+            </li>
+          </ul>
+        </div>
+      ) : null}
+      {prefs.length > 0 ? (
+        <div>
+          <span>{t(props.language, { es: "Preferís", en: "You prefer", pt: "Você prefere" })}</span>
+          <ul>
+            {prefs.map((item) => (
+              <li key={item}>{intakeOptionLabel(props.language, item)}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {budget ? (
+        <div>
+          <span>{t(props.language, { es: "Tu presupuesto", en: "Your budget", pt: "Seu orçamento" })}</span>
+          <ul>
+            <li>{intakeOptionLabel(props.language, budget)}</li>
+          </ul>
+        </div>
+      ) : null}
       <small>
         {t(props.language, {
-          es: "Con esto ordenamos la lista. La compatibilidad mira tus respuestas y el enfoque de cada profesional.",
-          en: "This is how we rank the list. Compatibility looks at your answers and each professional’s approach.",
-          pt: "Com isso ordenamos a lista. A compatibilidade olha suas respostas e o enfoque de cada profissional."
+          es: "La compatibilidad compara tus respuestas con la experiencia y el enfoque de cada terapeuta. El precio es el de un encuentro inicial; los paquetes se eligen después.",
+          en: "Compatibility compares your answers with each therapist’s experience and approach. The price is for an initial meeting; packages come later.",
+          pt: "A compatibilidade compara suas respostas com a experiência e a abordagem de cada terapeuta. O preço é de um encontro inicial; os pacotes vêm depois."
         })}
       </small>
     </aside>

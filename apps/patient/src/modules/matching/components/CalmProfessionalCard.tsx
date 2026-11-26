@@ -1,5 +1,11 @@
 import type { SyntheticEvent } from "react";
-import { type AppLanguage, type DisplayFxRates, type LocalizedText, type SupportedCurrency, textByLanguage } from "@therapy/i18n-config";
+import {
+  type AppLanguage,
+  type DisplayFxRates,
+  type LocalizedText,
+  type SupportedCurrency,
+  textByLanguage
+} from "@therapy/i18n-config";
 import type { Market } from "@therapy/types";
 import type { RankedProfessional } from "../matchingEngine";
 import { effectiveSessionListMajorUnits, formatSessionListMajorPrice } from "../lib/sessionListPrice";
@@ -7,6 +13,7 @@ import { countryToFlag } from "../utils/countryFlag";
 import { professionalPhotoAlt } from "../../app/components/ProfessionalNameStack";
 import { professionalAccessibleName } from "../../app/lib/professionalDisplayName";
 import { professionalPhotoSrc } from "../../app/services/api";
+import { IconEscudo } from "../../home/calm/calmIcons";
 
 function t(language: AppLanguage, values: LocalizedText): string {
   return textByLanguage(language, values);
@@ -35,9 +42,7 @@ const COUNTRY_NAMES: Record<string, string> = {
 
 function countryName(raw: string | null): string {
   const value = raw?.trim() ?? "";
-  if (!value) {
-    return "";
-  }
+  if (!value) return "";
   return COUNTRY_NAMES[value.toUpperCase()] ?? value;
 }
 
@@ -52,6 +57,7 @@ function initials(name: string): string {
     .toUpperCase();
 }
 
+/** Tarjeta-pro Ronda 2 (lista matching home). */
 export function CalmProfessionalCard(props: {
   item: RankedProfessional;
   bestMatch?: boolean;
@@ -80,11 +86,17 @@ export function CalmProfessionalCard(props: {
     props.fxRates,
     props.residencyCountry
   );
-  const role = /^(dr|dra|lic|licda)\.?$/i.test((professional.title ?? "").trim()) ? "" : professional.title;
-  const focus = [professional.specialization || role, professional.focusPrimary]
-    .map((part) => part?.trim())
-    .filter((part, index, all) => Boolean(part) && all.indexOf(part) === index)
-    .join(" · ");
+  const role = /^(dr|dra|lic|licda)\.?$/i.test((professional.title ?? "").trim())
+    ? professional.specialization
+    : professional.title || professional.specialization;
+  const approach = professional.therapeuticApproach?.trim() ?? "";
+  const matched = props.item.matchedTopics.slice(0, 3);
+  const extraPills = [professional.focusPrimary, approach]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value))
+    .filter((value) => !matched.some((topic) => topic.toLowerCase() === value.toLowerCase()))
+    .slice(0, 2);
+  const bio = professional.bio?.trim() ?? "";
 
   return (
     <article className={`patient-therapist-card patient-therapist-card--calm${props.bestMatch ? " is-best" : ""}`}>
@@ -93,92 +105,128 @@ export function CalmProfessionalCard(props: {
           {t(props.language, { es: "La que más encaja", en: "Best match", pt: "A que mais encaixa" })}
         </span>
       ) : null}
-      <div className="calm-pro-top">
-        <div className="calm-pro-who">
-          {photoUrl ? (
-            <img
-              className="patient-therapist-avatar"
-              src={photoUrl}
-              alt={professionalPhotoAlt(professional)}
-              onError={props.onImageFallback}
-            />
-          ) : (
-            <span className="calm-pro-initials" aria-hidden="true">{initials(name)}</span>
-          )}
-          <div className="calm-pro-id">
+
+      <div className="calm-pro-layout">
+        {photoUrl ? (
+          <img
+            className="patient-therapist-avatar"
+            src={photoUrl}
+            alt={professionalPhotoAlt(professional)}
+            onError={props.onImageFallback}
+          />
+        ) : (
+          <span className="calm-pro-initials" aria-hidden="true">
+            {initials(name)}
+          </span>
+        )}
+
+        <div className="calm-pro-info">
+          <div className="calm-pro-name-row">
             <h3 className="patient-therapist-name-single">{name}</h3>
-            <p className="calm-pro-rating">
-              <span className="calm-pro-stars" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((index) => (
-                  <i key={index} className={index < filledStars ? "is-on" : ""}>★</i>
-                ))}
+            <span className="calm-pro-score">{props.item.score} %</span>
+          </div>
+
+          <p className="calm-pro-rating">
+            <span className="calm-pro-stars" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((index) => (
+                <i key={index} className={index < filledStars ? "is-on" : ""}>
+                  ★
+                </i>
+              ))}
+            </span>
+            <span className="rating-value">{ratingText}</span>
+            {flag || country ? (
+              <span className="calm-pro-country">
+                {flag} {country}
               </span>
-              <span className="rating-value">{ratingText}</span>
-              {flag || country ? <span className="calm-pro-country">{flag} {country}</span> : null}
-            </p>
-            <p className="calm-pro-years">
+            ) : null}
+            <span className="calm-pro-years">
+              ·{" "}
               {t(props.language, {
                 es: `${professional.yearsExperience} años de experiencia`,
                 en: `${professional.yearsExperience} years of experience`,
-                pt: `${professional.yearsExperience} anos de experiencia`
+                pt: `${professional.yearsExperience} anos de experiência`
               })}
+            </span>
+          </p>
+
+          {role ? <p className="calm-pro-esp">{role}</p> : null}
+
+          {matched.length > 0 || extraPills.length > 0 ? (
+            <div className="calm-pro-pills">
+              {matched.map((topic) => (
+                <span key={topic} className="calm-pro-pill is-match">
+                  ✓ {topic}
+                </span>
+              ))}
+              {extraPills.map((pill) => (
+                <span key={pill} className="calm-pro-pill">
+                  {pill}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          {bio ? <p className="calm-pro-bio">{bio}</p> : null}
+
+          {professional.stripeVerified ? (
+            <p className="calm-pro-cred">
+              <IconEscudo size={16} />
+              <span>
+                {t(props.language, {
+                  es: "Matrícula verificada",
+                  en: "License verified",
+                  pt: "Registro verificado"
+                })}
+              </span>
             </p>
-            {focus ? <p className="calm-pro-focus">{focus}</p> : null}
+          ) : null}
+
+          <div className="calm-pro-foot">
+            <div className="calm-pro-price">
+              <strong>
+                {t(props.language, {
+                  es: `Encuentro inicial · ${priceLabel}`,
+                  en: `Initial meeting · ${priceLabel}`,
+                  pt: `Encontro inicial · ${priceLabel}`
+                })}
+              </strong>
+              <span>
+                {t(props.language, {
+                  es: `${professional.sessionsCount} sesiones`,
+                  en: `${professional.sessionsCount} sessions`,
+                  pt: `${professional.sessionsCount} sessões`
+                })}
+              </span>
+            </div>
+            <div className="patient-therapist-calm-actions">
+              <button
+                type="button"
+                className="patient-therapist-profile-link"
+                onClick={() => {
+                  props.onSelect(professional.id);
+                  props.onOpenProfile?.(professional.id);
+                }}
+              >
+                {t(props.language, {
+                  es: "Ver perfil y horarios",
+                  en: "View profile and times",
+                  pt: "Ver perfil e horários"
+                })}
+              </button>
+              <button
+                type="button"
+                className="patient-therapist-choose"
+                onClick={() => {
+                  props.onSelect(professional.id);
+                  props.onChoose?.();
+                }}
+              >
+                {t(props.language, { es: "Ver paquetes", en: "View packages", pt: "Ver pacotes" })}
+              </button>
+            </div>
           </div>
         </div>
-        <span className="calm-pro-score">{props.item.score} %</span>
-      </div>
-      <p className="calm-pro-price">
-        <strong>
-          {t(props.language, {
-            es: `Desde ${priceLabel}`,
-            en: `From ${priceLabel}`,
-            pt: `Desde ${priceLabel}`
-          })}
-        </strong>
-        <span>
-          {t(props.language, {
-            es: `${professional.sessionsCount} sesiones`,
-            en: `${professional.sessionsCount} sessions`,
-            pt: `${professional.sessionsCount} sessoes`
-          })}
-        </span>
-      </p>
-      {props.item.matchedTopics.length > 0 ? (
-        <ul className="calm-pro-checks">
-          {props.item.matchedTopics.map((topic) => (
-            <li key={topic}>
-              <span aria-hidden="true">✓</span>
-              {topic}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <div className="patient-therapist-calm-actions">
-        <button
-          type="button"
-          className="patient-therapist-profile-link"
-          onClick={() => {
-            props.onSelect(professional.id);
-            props.onOpenProfile?.(professional.id);
-          }}
-        >
-          {t(props.language, {
-            es: "Ver perfil y horarios",
-            en: "View profile and times",
-            pt: "Ver perfil e horarios"
-          })}
-        </button>
-        <button
-          type="button"
-          className="patient-therapist-choose"
-          onClick={() => {
-            props.onSelect(professional.id);
-            props.onChoose?.();
-          }}
-        >
-          {t(props.language, { es: "Elegir", en: "Choose", pt: "Escolher" })}
-        </button>
       </div>
     </article>
   );

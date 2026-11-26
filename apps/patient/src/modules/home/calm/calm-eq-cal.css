@@ -1,0 +1,240 @@
+/* Agenda semanal Ronda 2 (eq-cal / cal-tel) — bajo la tarjeta de sesión. */
+
+.calm-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.calm-eq-cal {
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.calm-eq-cal-cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.calm-eq-titulo {
+  margin: 0;
+  font: 600 19px/1.2 var(--serif);
+  font-variation-settings: "SOFT" 60;
+  color: var(--bosque);
+}
+
+.calm-eq-cal-cab .calm-eq-titulo {
+  font-size: 17px;
+}
+
+.calm-eq-solo-mes {
+  display: none;
+}
+
+.calm-eq-rango {
+  font-size: 13.5px;
+  color: var(--tinta-suave);
+}
+
+.calm-eq-expandir {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radio-pildora, 99px);
+  border: 1.5px solid var(--linea);
+  background: var(--superficie);
+  font: 700 13.5px/1 var(--sans);
+  color: var(--bosque);
+  cursor: pointer;
+}
+
+.calm-eq-expandir svg {
+  flex: none;
+}
+
+.calm-eq-semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calm-eq-dia {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--linea);
+  padding: 9px 8px 10px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.calm-eq-dia.is-today {
+  background: var(--superficie);
+  border: 2px solid var(--bosque);
+}
+
+.calm-eq-d {
+  font: 700 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+.calm-eq-n {
+  font: 600 18px/1 var(--serif);
+  color: var(--bosque);
+}
+
+.calm-eq-ev {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 4px 6px;
+  border-radius: 9px;
+  border: 0;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--bosque);
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: inherit;
+}
+
+.calm-eq-ev.is-session {
+  background: var(--salvia);
+}
+
+.calm-eq-ev.is-libre {
+  background: transparent;
+  border: 1.5px dashed var(--bosque);
+  font-weight: 700;
+  color: var(--verde-medio);
+}
+
+.calm-eq-ev:hover,
+.calm-eq-ev:focus-visible {
+  outline: 2px solid var(--bosque);
+  outline-offset: 1px;
+}
+
+/* Teléfono: tira compacta */
+.calm-eq-cal--tel .calm-eq-expandir {
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.calm-eq-cal--tel .calm-eq-rango {
+  font-size: 13px;
+}
+
+.calm-sem-tel {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calm-sem-tel-dt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0 9px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--linea);
+  min-height: 74px;
+}
+
+.calm-sem-tel-dt.is-today {
+  background: var(--superficie);
+  border: 2px solid var(--bosque);
+}
+
+.calm-sem-tel-d {
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+.calm-sem-tel-n {
+  font: 600 16px/1 var(--serif);
+  color: var(--bosque);
+}
+
+.calm-sem-tel-m {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.calm-sem-tel-m.is-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  background: var(--salvia-fuerte);
+}
+
+.calm-sem-tel-marcas {
+  display: flex;
+  gap: 3px;
+}
+
+.calm-sem-tel-m.is-libre,
+.calm-ley-tel i.is-libre {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--bosque);
+  display: inline-block;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+.calm-ley-tel i.is-libre {
+  margin-top: 0;
+}
+
+.calm-ley-tel {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--tinta-suave);
+}
+
+.calm-ley-tel span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calm-ley-tel img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 1080px) {
+  .calm-eq-cal {
+    margin-top: 14px;
+  }
+}

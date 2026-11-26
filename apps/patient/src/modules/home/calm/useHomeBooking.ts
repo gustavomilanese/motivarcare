@@ -19,6 +19,10 @@ export function useHomeBooking(params: {
   bookings: Booking[];
   /** ISO del horario propuesto en el card de primera sesión. */
   preferredStartsAt?: string | null;
+  /** false = solo elegir horario (modo pago / sin hold). */
+  acquireHold?: boolean;
+  /** Confirmar como sesión de prueba pagada. */
+  useTrialSession?: boolean;
   onConfirm: (
     professionalId: string,
     slot: TimeSlot,
@@ -110,6 +114,14 @@ export function useHomeBooking(params: {
     const slot = slots.find((item) => item.id === slotId);
     if (!slot) return;
     setSelectedSlotId(slotId);
+    if (params.acquireHold === false) {
+      if (holdId) {
+        void releaseBookingSlotHold(holdId, params.authToken).catch(() => undefined);
+      }
+      setHoldId("");
+      setHoldExpiresAt("");
+      return;
+    }
     setHoldLoading(true);
     try {
       if (holdId) {
@@ -139,7 +151,12 @@ export function useHomeBooking(params: {
     setSubmitting(true);
     setError("");
     try {
-      const result = await params.onConfirm(params.professionalId, slot, false, holdId);
+      const result = await params.onConfirm(
+        params.professionalId,
+        slot,
+        Boolean(params.useTrialSession),
+        holdId
+      );
       if (!result.ok) {
         setError(result.error ?? "");
         return;

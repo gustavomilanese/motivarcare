@@ -1,27 +1,19 @@
-import { type SyntheticEvent } from "react";
-import { formatDateWithLocale, type AppLanguage } from "@therapy/i18n-config";
-import { BookingActionModal } from "../../app/components/booking/BookingActionModal";
+import { type SyntheticEvent, useMemo } from "react";
+import {
+  convertUsdMajorToDisplayMajor,
+  resolvePatientChangeNoticeHours,
+  type AppLanguage,
+  type DisplayFxRates,
+  type SupportedCurrency
+} from "@therapy/i18n-config";
+import { formatPackageHireAmount } from "../../app/components/booking/lib/packageHireMoney";
 import { professionalPhotoSrc } from "../../app/services/api";
 import type { Booking, Professional, TimeSlot } from "../../app/types";
+import { ReserveFlow } from "../../booking/reserve/ReserveFlow";
+import { resolveReserveMode } from "../../booking/reserve/lib/reserveMode";
 import { useHomeBooking } from "./useHomeBooking";
 
-function formatDateTime(params: { isoDate: string; timezone: string; language: AppLanguage }): string {
-  return formatDateWithLocale({
-    value: params.isoDate,
-    language: params.language,
-    timeZone: params.timezone,
-    options: {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    }
-  });
-}
-
-/** Reserva desde el Inicio: el modal vive acá y al cerrar o confirmar no cambia de sección. */
+/** Reserva desde el Inicio: overlay lámina 8; al cerrar o confirmar no cambia de sección. */
 export function HomeBookingDialog(props: {
   open: boolean;
   language: AppLanguage;
@@ -30,6 +22,11 @@ export function HomeBookingDialog(props: {
   professional: Professional | null;
   photoUrl: string | null;
   creditsRemaining: number;
+  packageSize?: number;
+  trialRebook?: boolean;
+  currency?: SupportedCurrency;
+  fxRates?: DisplayFxRates;
+  residencyCountry?: string | null;
   bookings: Booking[];
   preferredStartsAt?: string | null;
   onClose: () => void;
@@ -39,8 +36,17 @@ export function HomeBookingDialog(props: {
     useTrialSession: boolean,
     holdId?: string
   ) => Promise<{ ok: boolean; error?: string }>;
+  onNeedPayment?: () => void;
+  onBuyMore?: () => void;
   onImageFallback: (event: SyntheticEvent<HTMLImageElement>) => void;
 }) {
+  const mode = resolveReserveMode({
+    panelMode: "new",
+    creditsRemaining: props.creditsRemaining,
+    canReschedule: true,
+    trialRebook: props.trialRebook
+  });
+
   const booking = useHomeBooking({
     open: props.open,
     authToken: props.authToken,
@@ -48,41 +54,84 @@ export function HomeBookingDialog(props: {
     language: props.language,
     bookings: props.bookings,
     preferredStartsAt: props.preferredStartsAt,
+    acquireHold: mode !== "pay",
+    useTrialSession: Boolean(props.trialRebook) && props.creditsRemaining <= 0,
     onConfirm: props.onConfirm
   });
 
+  const priceLabel = useMemo(() => {
+    if (!props.currency || props.professional?.sessionPriceUsd == null) return null;
+    const local = convertUsdMajorToDisplayMajor(
+      props.professional.sessionPriceUsd,
+      props.currency,
+      props.fxRates
+    );
+    return formatPackageHireAmount({
+      amountMajor: local,
+      displayCurrency: props.currency,
+      language: props.language,
+      residencyCountry: props.residencyCountry
+    });
+  }, [
+    props.currency,
+    props.fxRates,
+    props.language,
+    props.professional?.sessionPriceUsd,
+    props.residencyCountry
+  ]);
+
+  if (!props.open || !props.professional) {
+    return null;
+  }
+
   return (
-    <BookingActionModal
-      panelMode={props.open && props.professional ? "new" : null}
-      modalProfessional={{
-        fullName: props.professional?.fullName ?? "",
-        firstName: props.professional?.firstName,
-        lastName: props.professional?.lastName,
-        title: props.professional?.title ?? ""
-      }}
-      modalProfessionalPhoto={professionalPhotoSrc(props.photoUrl)}
-      onImageFallback={props.onImageFallback}
-      selectedSlotId={booking.selectedSlotId}
-      availableSlots={booking.slots}
-      slotsLoading={booking.slotsLoading}
-      pendingSessions={props.creditsRemaining}
-      bookingActionError={booking.error}
-      canConfirmBooking={booking.canConfirm}
-      slotHoldLoading={booking.holdLoading}
-      bookingSubmitting={booking.submitting}
-      holdExpiresAt={booking.holdExpiresAt || undefined}
+    <ReserveFlow
       language={props.language}
-      sessionTimezone={props.timeZone}
+      timeZone={props.timeZone}
+      mode={mode}
+      professional={{
+        fullName: props.professional.fullName,
+        firstName: props.professional.firstName,
+        lastName: props.professional.lastName,
+        title: props.professional.title,
+        rating: props.professional.rating,
+        verified: props.professional.verified,
+        yearsExperience: props.professional.yearsExperience,
+        specialties: props.professional.specialties,
+        approach: props.professional.approach,
+        photoUrl: professionalPhotoSrc(props.photoUrl) || null
+      }}
+      slots={booking.slots}
+      slotsLoading={booking.slotsLoading}
+      selectedSlotId={booking.selectedSlotId}
+      creditsRemaining={props.creditsRemaining}
+      packageSize={props.packageSize ?? Math.max(props.creditsRemaining, 4)}
+      noticeHours={resolvePatientChangeNoticeHours(props.professional.cancellationHours)}
+      priceLabel={priceLabel}
+      currencyCode={props.currency ?? null}
+      error={booking.error || null}
+      confirmBlocked={
+        mode === "pay"
+          ? !booking.selectedSlotId || booking.submitting
+          : !booking.canConfirm || booking.submitting || booking.holdLoading
+      }
+      confirmLoading={mode === "pay" ? booking.submitting : booking.submitting || booking.holdLoading}
+      onBack={props.onClose}
       onSelectSlot={(slotId) => {
         void booking.selectSlot(slotId);
       }}
-      onClose={props.onClose}
       onConfirm={() => {
+        if (mode === "pay") {
+          props.onNeedPayment?.();
+          props.onClose();
+          return;
+        }
         void booking.confirm().then((saved) => {
           if (saved) props.onClose();
         });
       }}
-      formatDateTime={formatDateTime}
+      onBuyMore={props.onBuyMore}
+      onImageFallback={props.onImageFallback}
     />
   );
 }

@@ -1,0 +1,128 @@
+.reserve-ctx {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 28px;
+  border-radius: var(--rg, 24px);
+  background: var(--salvia, #d6e7dc);
+  border: 1px solid transparent;
+}
+
+.reserve-ctx-t {
+  margin: 0;
+  font: 560 38px/1.1 var(--serif, "Fraunces", Georgia, serif);
+  font-variation-settings: "SOFT" 60;
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-ctx-t em {
+  font-style: italic;
+}
+
+.reserve-grilla--tel .reserve-ctx {
+  padding: 18px;
+  gap: 12px;
+}
+
+.reserve-grilla--tel .reserve-ctx-t {
+  font-size: 27px;
+}
+
+.reserve-ctx-datos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reserve-ctx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radio-pildora, 99px);
+  background: var(--superficie, #fff);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-ctx-nota {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(30, 64, 51, 0.15);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-ctx-nota i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bosque, #1e4033);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.reserve-ctx-nota b {
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-ctx-linea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(30, 64, 51, 0.15);
+  font-size: 14.5px;
+  color: var(--bosque, #1e4033);
+  flex-wrap: wrap;
+}
+
+.reserve-ctx-linea--cambio {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.reserve-ctx-linea--cambio b {
+  font: 500 20px/1.2 var(--serif, "Fraunces", Georgia, serif);
+  color: var(--bosque, #1e4033);
+}
+
+.reserve-grilla--tel .reserve-ctx-linea--cambio b {
+  font-size: 17px;
+}
+
+.reserve-ctx-et {
+  font: 700 11px/1 var(--sans, "Manrope", system-ui, sans-serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--verde-medio, #2f6b51);
+}
+
+.reserve-ctx button.reserve-ctx-buy {
+  margin-left: auto;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radio-pildora, 99px);
+  border: 1.5px solid var(--bosque, #1e4033);
+  background: transparent;
+  color: var(--bosque, #1e4033);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reserve-ctx .calm-dots {
+  margin: 0;
+}

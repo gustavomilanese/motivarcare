@@ -269,6 +269,8 @@ export function MainPortal(props: {
   const shouldLockToTherapistSelection = false;
   const isOnboardingMatchingView = false;
   const isBookTrialView = location.pathname === "/book/trial";
+  const isPackageHireView =
+    location.pathname === "/sessions" && new URLSearchParams(location.search).get("flow") === "checkout";
   const isMobilePortal = useMobilePortal();
   const [homeVariant, setHomeVariant] = useState(() => readPatientHomeVariant());
   useEffect(() => {
@@ -282,9 +284,12 @@ export function MainPortal(props: {
     homeVariant,
     pathname: location.pathname
   });
-  const hideSidebar = isOnboardingMatchingView || isBookTrialView || homeMlChrome;
+  const hideSidebar = isOnboardingMatchingView || isBookTrialView || isPackageHireView || homeMlChrome;
+  /** Hire (lámina 7) fuerza shell sin sidebar aunque /sessions use chrome ML. */
+  const packageHireFocus = isPackageHireView;
   const isChatView = location.pathname === "/chat" || location.pathname.startsWith("/chat/");
-  const showSiteFooter = !isOnboardingMatchingView && !isBookTrialView && !isChatView;
+  const showSiteFooter =
+    !isOnboardingMatchingView && !isBookTrialView && !isPackageHireView && !isChatView;
   const needsInitialTherapistSelection =
     !props.state.therapistSelectionCompleted
     && !props.state.assignedProfessionalId?.trim()
@@ -570,7 +575,11 @@ export function MainPortal(props: {
   return (
     <div
       key={`portal-${homeVariant}`}
-      className={`portal-shell ${hideSidebar && !homeMlChrome ? "onboarding-match-focus" : "portal-shell--site-footer"}${homeMlChrome ? " portal-shell--home-ml" : ""}`}
+      className={`portal-shell ${
+        packageHireFocus || (hideSidebar && !homeMlChrome)
+          ? "onboarding-match-focus"
+          : "portal-shell--site-footer"
+      }${homeMlChrome && !packageHireFocus ? " portal-shell--home-ml" : ""}`}
     >
       <DiaryPortalToolbarMountProvider>
       <PortalNavigation
@@ -601,7 +610,7 @@ export function MainPortal(props: {
         onOpenPreferences={ui.openPreferences}
         onLogout={ui.logoutFromMenu}
         hideSidebar={hideSidebar}
-        homeMlChrome={homeMlChrome}
+        homeMlChrome={homeMlChrome && !packageHireFocus}
         patientHeaderAvatarSrc={patientHeaderAvatarSrc}
         onPatientAvatarError={handleImageFallback}
         authToken={props.state.authToken}

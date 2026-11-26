@@ -3,8 +3,10 @@ import { type LocalizedText, textByLanguage } from "@therapy/i18n-config";
 import { filterSlotsByBookingNotice } from "@therapy/types";
 import { MatchingHeader } from "../components/MatchingHeader";
 import { MatchingListSortBar } from "../components/MatchingListSortBar";
+import { MatchingListToolbar } from "../components/MatchingListToolbar";
 import { CalmIntakeSummary, CalmPickFilters } from "../../home/calm/CalmIntakeSummary";
 import { CalmProfessionalCard } from "../components/CalmProfessionalCard";
+import type { MatchingApproachFilter } from "../lib/matchingFilterOptions";
 import { MotivarCarePageLoader } from "../../app/components/MotivarCarePageLoader";
 import { ProfessionalMatchCard } from "../components/ProfessionalMatchCard";
 import { MatchingProfessionalProfileModal } from "../components/MatchingProfessionalProfileModal";
@@ -55,6 +57,8 @@ export function PatientMatchingPage(props: MatchingPageProps) {
   const bookingFlowEnabled = mode === "onboarding-final";
   const [sortMode, setSortMode] = useState<SortMode>(homePick ? "match" : "price-asc");
   const [sortOpen, setSortOpen] = useState(false);
+  const [approachFilter, setApproachFilter] = useState<MatchingApproachFilter>("preferences");
+  const [prioritySpecialty, setPrioritySpecialty] = useState<string | null>(null);
   const [professionals, setProfessionals] = useState<MatchCardProfessional[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -140,13 +144,15 @@ export function PatientMatchingPage(props: MatchingPageProps) {
     };
   }, [props.authToken, props.language, directoryReloadKey]);
 
-  const { ordered } = useProfessionalMatching({
+  const { ordered, priorityCount, hasRestBucket } = useProfessionalMatching({
     professionals,
     patientMarket: props.patientMarket,
     intakeAnswers: props.intakeAnswers,
     language: props.language,
     search: "",
     specialtyFilter: "all",
+    approachFilter: homePick ? approachFilter : "preferences",
+    prioritySpecialty: homePick ? prioritySpecialty : null,
     sortMode,
     isFirstSelectionRequired: props.isFirstSelectionRequired
   });
@@ -248,9 +254,9 @@ export function PatientMatchingPage(props: MatchingPageProps) {
 
   const countLabel = homePick
     ? t(props.language, {
-        es: `${visibleOrdered.length} profesionales`,
-        en: `${visibleOrdered.length} professionals`,
-        pt: `${visibleOrdered.length} profissionais`
+        es: `${visibleOrdered.length} terapeutas · todos con matrícula verificada`,
+        en: `${visibleOrdered.length} therapists · all with verified licenses`,
+        pt: `${visibleOrdered.length} terapeutas · todos com registro verificado`
       })
     : mode === "onboarding-final"
     ? t(props.language, {
@@ -674,10 +680,11 @@ export function PatientMatchingPage(props: MatchingPageProps) {
   const therapistList =
     !loading && !error && visibleOrdered.length > 0 ? (
       <div className="patient-therapist-list">
-        {visibleOrdered.map((item, index) =>
-          homePick ? (
+        {visibleOrdered.map((item, index) => {
+          const showRestSep =
+            homePick && hasRestBucket && sortMode === "match" && Boolean(prioritySpecialty) && index === priorityCount;
+          const card = homePick ? (
             <CalmProfessionalCard
-              key={item.professional.id}
               item={item}
               bestMatch={sortMode === "match" && index === 0}
               language={props.language}
@@ -699,7 +706,6 @@ export function PatientMatchingPage(props: MatchingPageProps) {
             />
           ) : (
             <ProfessionalMatchCard
-              key={item.professional.id}
               item={item}
               patientMarket={props.patientMarket}
               displayCurrency={props.displayCurrency}
@@ -720,8 +726,23 @@ export function PatientMatchingPage(props: MatchingPageProps) {
                 setProfileProfessionalId(professionalId);
               }}
             />
-          )
-        )}
+          );
+          if (!showRestSep) {
+            return <div key={item.professional.id}>{card}</div>;
+          }
+          return (
+            <div key={item.professional.id} className="calm-match-rest-wrap">
+              <p className="calm-match-rest-sep">
+                {t(props.language, {
+                  es: "Otros terapeutas para vos",
+                  en: "Other therapists for you",
+                  pt: "Outros terapeutas para você"
+                })}
+              </p>
+              {card}
+            </div>
+          );
+        })}
       </div>
     ) : null;
 
@@ -769,20 +790,20 @@ export function PatientMatchingPage(props: MatchingPageProps) {
       {homePick ? (
         <div className="calm-pick-body">
           <div className="calm-pick-main">
-            <MatchingListSortBar
+            <MatchingListToolbar
+              language={props.language}
               countLabel={countLabel}
+              answers={props.intakeAnswers}
+              approachFilter={approachFilter}
+              onApproachFilterChange={setApproachFilter}
               sortMode={sortMode}
-              sortOptions={sortOptions}
               onSortModeChange={(value) => {
-                setSortMode(value as SortMode);
+                setSortMode(value);
                 setSortOpen(false);
               }}
-              t={(values) => t(props.language, values)}
-              onDeferTherapistSelection={
-                mode === "onboarding-final" && props.onDeferTherapistSelection
-                  ? () => void props.onDeferTherapistSelection?.()
-                  : undefined
-              }
+              prioritySpecialty={prioritySpecialty}
+              onPrioritySpecialtyChange={setPrioritySpecialty}
+              answersPanel={<CalmIntakeSummary language={props.language} answers={props.intakeAnswers} variant="panel" />}
             />
             {paymentNotice}
             {loadingBlock}

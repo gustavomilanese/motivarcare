@@ -12,16 +12,29 @@ const STEPS: LocalizedText[] = [
   { es: "Confirmá la reserva", en: "Confirm the booking", pt: "Confirme a reserva" }
 ];
 
+/** Inicio caso 3 (Ronda 2): bosque “Primeros pasos”. */
 export function CalmWelcomeCard(props: { language: AppLanguage; onFindProfessional: () => void }) {
   return (
     <article className="calm-welcome">
-      <p className="calm-welcome-kicker">
-        {t(props.language, {
-          es: "Tu primera sesión, en 4 pasos",
-          en: "Your first session, in 4 steps",
-          pt: "Sua primeira sessão, em 4 passos"
-        })}
+      <p className="calm-chip calm-welcome-chip">
+        {t(props.language, { es: "Primeros pasos", en: "First steps", pt: "Primeiros passos" })}
       </p>
+      <div>
+        <h2 className="calm-welcome-title">
+          {t(props.language, {
+            es: "Encontrá a tu terapeuta",
+            en: "Find your therapist",
+            pt: "Encontre seu terapeuta"
+          })}
+        </h2>
+        <p className="calm-welcome-sub">
+          {t(props.language, {
+            es: "Te sugerimos profesionales según lo que contaste en el cuestionario.",
+            en: "We suggest professionals based on what you shared in the questionnaire.",
+            pt: "Sugerimos profissionais conforme o que você contou no questionário."
+          })}
+        </p>
+      </div>
       <ol className="calm-steps">
         {STEPS.map((step, index) => (
           <li key={step.es} className={index === 0 ? "is-current" : "is-pending"}>
@@ -32,18 +45,14 @@ export function CalmWelcomeCard(props: { language: AppLanguage; onFindProfession
       </ol>
       <div className="calm-welcome-actions">
         <button className="calm-btn calm-btn--yellow calm-btn--large" type="button" onClick={props.onFindProfessional}>
-          {t(props.language, {
-            es: "Encontrá a tu profesional",
-            en: "Find your professional",
-            pt: "Encontre seu profissional"
-          })}
+          {t(props.language, { es: "Ver terapeutas", en: "See therapists", pt: "Ver terapeutas" })}
           <IconFlecha size={18} />
         </button>
         <p>
           {t(props.language, {
-            es: "Cada profesional define su precio. Sin suscripción.",
-            en: "Each professional sets their price. No subscription.",
-            pt: "Cada profissional define o preço. Sem assinatura."
+            es: "Cada terapeuta define su precio. Sin suscripción.",
+            en: "Each therapist sets their price. No subscription.",
+            pt: "Cada terapeuta define o preço. Sem assinatura."
           })}
         </p>
       </div>

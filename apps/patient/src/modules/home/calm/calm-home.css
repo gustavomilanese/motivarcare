@@ -51,27 +51,7 @@
 }
 
 .calm-home {
-  --crema: #f5f3eb;
-  --superficie: #fff;
-  --tinta: #1b2a23;
-  --tinta-suave: #5d6a63;
-  --tinta-tenue: #8a958f;
-  --linea: #e2dfd3;
-  --bosque: #1e4033;
-  --bosque-2: #2a5543;
-  --verde-medio: #2f6b51;
-  --bosque-claro: #eaf1ec;
-  --salvia: #d6e7dc;
-  --salvia-fuerte: #9fc9ae;
-  --menta: #e7f1ea;
-  --lima: #e6edc4;
-  --amarillo: #f5c33b;
-  --amarillo-suave: #fbe9b0;
-  --serif: "Fraunces", Georgia, serif;
-  --sans: "Manrope", system-ui, sans-serif;
-  --radio: 18px;
-  --radio-grande: 24px;
-
+  /* Tokens: ronda2-tokens.css (biblia Ronda 2). */
   color: var(--tinta);
   font-family: var(--sans);
   font-size: 16px;
@@ -959,6 +939,10 @@
   display: grid;
   grid-template-columns: 1.25fr 1fr 1fr;
   gap: 20px;
+}
+
+.calm-between-grid--welcome {
+  grid-template-columns: 1.75fr 1fr;
 }
 
 .calm-week,

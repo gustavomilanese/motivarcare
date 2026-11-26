@@ -39,8 +39,8 @@ export function CalmBetweenSessions(props: {
           </button>
         )}
       </header>
-      <div className="calm-between-grid">
-        <CalmMoodCheckin language={props.language} />
+      <div className={`calm-between-grid${welcome ? " calm-between-grid--welcome" : ""}`}>
+        {welcome ? null : <CalmMoodCheckin language={props.language} />}
 
         {welcome ? (
           <CalmFirstTherapyCard language={props.language} />
@@ -76,22 +76,42 @@ export function CalmBetweenSessions(props: {
           </span>
           <div>
             <p>
-              {welcome || assigned
-                ? t(props.language, { es: "Para empezar el día · 3 min", en: "To start the day · 3 min", pt: "Para começar o dia · 3 min" })
-                : t(props.language, { es: "Antes de tu sesión · 3 min", en: "Before your session · 3 min", pt: "Antes da sessão · 3 min" })}
+              {welcome
+                ? t(props.language, {
+                    es: "Para empezar · 3 min",
+                    en: "To get started · 3 min",
+                    pt: "Para começar · 3 min"
+                  })
+                : assigned
+                  ? t(props.language, {
+                      es: "Para tu día · 3 min",
+                      en: "For your day · 3 min",
+                      pt: "Para o seu dia · 3 min"
+                    })
+                  : t(props.language, {
+                      es: "Antes de tu sesión · 3 min",
+                      en: "Before your session · 3 min",
+                      pt: "Antes da sessão · 3 min"
+                    })}
             </p>
             <h3>
-              {welcome || assigned
+              {welcome
                 ? t(props.language, {
                     es: "Respiración para bajar la ansiedad",
                     en: "A breath to ease anxiety",
                     pt: "Respiração para baixar a ansiedade"
                   })
-                : t(props.language, {
-                    es: "Respiración para llegar con calma",
-                    en: "A breath to arrive calmly",
-                    pt: "Respiração para chegar com calma"
-                  })}
+                : assigned
+                  ? t(props.language, {
+                      es: "Respiración para bajar el ritmo",
+                      en: "A breath to slow down",
+                      pt: "Respiração para baixar o ritmo"
+                    })
+                  : t(props.language, {
+                      es: "Respiración para llegar con calma",
+                      en: "A breath to arrive calmly",
+                      pt: "Respiração para chegar com calma"
+                    })}
             </h3>
           </div>
           <button type="button" className="calm-text-link" onClick={() => navigate("/ejercicios")}>

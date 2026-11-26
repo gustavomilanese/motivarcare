@@ -5,6 +5,7 @@ import {
   type DisplayFxRates,
   type LocalizedText,
   type SupportedCurrency,
+  convertUsdMajorToDisplayMajor,
   formatDateWithLocale,
   replaceTemplate,
   textByLanguage
@@ -46,8 +47,10 @@ import { IndividualSessionsQtyModal } from "../components/IndividualSessionsQtyM
 import { NoSessionsAvailableModal } from "../components/NoSessionsAvailableModal";
 import { useMobilePortal } from "../hooks/useMobilePortal";
 import type { PortalPurchaseResult } from "../hooks/usePortalActions";
-import { BookingActionModal } from "../components/booking/BookingActionModal";
 import { CheckoutPackagesPanel } from "../components/booking/CheckoutPackagesPanel";
+import { formatPackageHireAmount } from "../components/booking/lib/packageHireMoney";
+import { ReserveFlow } from "../../booking/reserve/ReserveFlow";
+import { resolveReserveMode } from "../../booking/reserve/lib/reserveMode";
 import { AssignProfessionalPromptModal } from "../components/AssignProfessionalPromptModal";
 import { SessionsContextRail } from "../../booking/calm/SessionsContextRail";
 import { CalmPortalToolbarRow } from "../components/CalmPortalToolbarRow";
@@ -152,6 +155,7 @@ export function BookingPage(props: {
   const bookingReturnToRef = useRef<string | null>(null);
   const [selectedSlotId, setSelectedSlotId] = useState("");
   const [panelMode, setPanelMode] = useState<"new" | "reschedule" | null>(null);
+  const [rescheduleBlocked24, setRescheduleBlocked24] = useState(false);
   const [editingBookingId, setEditingBookingId] = useState<string | null>(null);
   /** Abierto desde Dashboard “Elegir nuevo horario” de prueba pagada. */
   const [trialRebookMode, setTrialRebookMode] = useState(false);
@@ -208,7 +212,7 @@ export function BookingPage(props: {
   const reservationsFocusRef = useRef<HTMLDivElement | null>(null);
   const packagesSectionRef = useRef<HTMLElement | null>(null);
   const historySectionRef = useRef<HTMLElement | null>(null);
-  const checkoutSectionRef = useRef<HTMLElement | null>(null);
+  const checkoutSectionRef = useRef<HTMLDivElement | null>(null);
   const isCheckoutFlow = searchParams.get("flow") === "checkout";
   const selectedCheckoutPlanId = searchParams.get("plan");
   const checkoutSource = searchParams.get("source");
@@ -286,8 +290,27 @@ export function BookingPage(props: {
     : props.state.assignedProfessionalId
       ? findProfessionalById(props.state.assignedProfessionalId, props.professionals)
       : editableProfessional;
+  const reserveProfessionalForFlow =
+    modalProfessional ??
+    (props.state.assignedProfessionalName
+      ? ({
+          id: props.state.assignedProfessionalId ?? "",
+          fullName: props.state.assignedProfessionalName,
+          title: "",
+          yearsExperience: 0,
+          compatibility: 0,
+          specialties: [],
+          languages: [],
+          approach: "",
+          bio: "",
+          rating: 0,
+          activePatients: 0,
+          introVideoUrl: "",
+          slots: []
+        } satisfies Professional)
+      : null);
   const modalProfessionalPhoto = professionalPhotoSrc(
-    props.professionalPhotoMap[modalProfessional?.id ?? ""]
+    props.professionalPhotoMap[reserveProfessionalForFlow?.id ?? ""]
   );
   const editingSlotId = editingBooking
     ? findSlotIdForBooking(editingBooking.professionalId, editingBooking.startsAt, editingBooking.endsAt, props.professionals)
@@ -370,30 +393,23 @@ export function BookingPage(props: {
   const openReschedulePanelForBooking = useCallback(
     (booking: Booking) => {
       const professionalHours = findProfessionalById(booking.professionalId, props.professionals)?.cancellationHours;
-      if (!canPatientRescheduleBooking(booking.startsAt, professionalHours)) {
-        const hours = resolvePatientChangeNoticeHours(professionalHours);
-        setBookingActionError(
-          t(props.language, {
-            es: `Solo podés reprogramar con al menos ${hours} h de anticipación.`,
-            en: `You can only reschedule at least ${hours} h ahead.`,
-            pt: `Só é possível reagendar com pelo menos ${hours} h de antecedência.`
-          })
-        );
-        return;
-      }
+      const allowed = canPatientRescheduleBooking(booking.startsAt, professionalHours);
       setBookingActionError("");
       holdAcquireGenerationRef.current += 1;
       void releaseCurrentSlotHold();
       setEditingBookingId(booking.id);
       setSelectedSlotId(
-        findSlotIdForBooking(booking.professionalId, booking.startsAt, booking.endsAt, props.professionals) ?? ""
+        allowed
+          ? findSlotIdForBooking(booking.professionalId, booking.startsAt, booking.endsAt, props.professionals) ?? ""
+          : ""
       );
+      setRescheduleBlocked24(!allowed);
       setPanelMode("reschedule");
       window.requestAnimationFrame(() => {
         reservationsFocusRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     },
-    [props.language, props.professionals, releaseCurrentSlotHold]
+    [props.professionals, releaseCurrentSlotHold]
   );
 
   const handleCancelBookingFromCalendar = useCallback(
@@ -696,10 +712,14 @@ export function BookingPage(props: {
       } else {
         nextParams.delete("plan");
       }
+      if (!nextParams.get("source")) {
+        nextParams.set("source", "sessions");
+      }
     } else {
       nextParams.delete("flow");
       nextParams.delete("plan");
       nextParams.delete("purchase");
+      nextParams.delete("source");
       resetIndividualPurchaseUi();
     }
     setSearchParams(nextParams);
@@ -844,25 +864,17 @@ export function BookingPage(props: {
       );
       return;
     }
-    if (!canPatientRescheduleBooking(target.startsAt, professionalHours)) {
-      const hours = resolvePatientChangeNoticeHours(professionalHours);
-      setBookingActionError(
-        t(props.language, {
-          es: `Solo podés reprogramar con al menos ${hours} h de anticipación.`,
-          en: `You can only reschedule at least ${hours} h ahead.`,
-          pt: `Só é possível reagendar com pelo menos ${hours} h de antecedência.`
-        })
-      );
-      return;
-    }
-
+    const allowed = canPatientRescheduleBooking(target.startsAt, professionalHours);
     setBookingActionError("");
     holdAcquireGenerationRef.current += 1;
     void releaseCurrentSlotHold();
     setEditingBookingId(target.id);
     setSelectedSlotId(
-      findSlotIdForBooking(target.professionalId, target.startsAt, target.endsAt, props.professionals) ?? ""
+      allowed
+        ? findSlotIdForBooking(target.professionalId, target.startsAt, target.endsAt, props.professionals) ?? ""
+        : ""
     );
+    setRescheduleBlocked24(!allowed);
     setPanelMode("reschedule");
 
     window.requestAnimationFrame(() => {
@@ -1165,6 +1177,7 @@ export function BookingPage(props: {
     const returnTo = bookingReturnToRef.current ?? readPersistedBookingReturnTo();
     holdAcquireGenerationRef.current += 1;
     void releaseCurrentSlotHold();
+    setRescheduleBlocked24(false);
     setPanelMode(null);
     setEditingBookingId(null);
     setSelectedSlotId("");
@@ -1184,6 +1197,7 @@ export function BookingPage(props: {
     clearPersistedBookingReturnTo();
     holdAcquireGenerationRef.current += 1;
     void releaseCurrentSlotHold();
+    setRescheduleBlocked24(false);
     setPanelMode(null);
     setEditingBookingId(null);
     setSelectedSlotId("");
@@ -1507,6 +1521,160 @@ export function BookingPage(props: {
     );
   }
 
+  const closeCheckoutHire = () => {
+    setCheckoutPaymentLoading(false);
+    setCheckoutPaymentPlanId(null);
+    setCheckoutPaymentError("");
+    resetIndividualPurchaseUi();
+    const source = checkoutSource?.trim() ?? "";
+    setCheckoutFlow(false);
+    if (source === "matching") {
+      navigate("/matching", { replace: true });
+      return;
+    }
+    if (source === "home" || source === "dashboard") {
+      navigate("/", { replace: true });
+    }
+  };
+
+  const hireProfessional = pricingProfessionalId
+    ? props.professionals.find((item) => item.id === pricingProfessionalId) ?? null
+    : null;
+  const hirePhoto = hireProfessional
+    ? professionalPhotoSrc(props.professionalPhotoMap[hireProfessional.id] ?? null)
+    : "";
+  const preferInitialMeeting =
+    !props.state.bookings.some((booking) => booking.professionalId === pricingProfessionalId);
+
+  if (showPackageSection && isCheckoutFlow) {
+    return (
+      <>
+        <div
+          ref={checkoutSectionRef}
+          tabIndex={-1}
+          className="package-hire-page"
+          aria-label={t(props.language, {
+            es: "Elegí tu paquete",
+            en: "Choose your package",
+            pt: "Escolha seu pacote"
+          })}
+        >
+          <CheckoutPackagesPanel
+            language={props.language}
+            currency={props.currency}
+            residencyCountry={props.state.profileResidencyCountry}
+            fxRates={props.fxRates}
+            packagesLoading={packagesLoading && hasPricingProfessional}
+            packagePlans={displayPackagePlans}
+            featuredPackageId={displayFeaturedPackageId}
+            pricingReady={pricingReady}
+            unitPriceMajor={pricingReady ? individualUnitPriceMajor : null}
+            onClose={closeCheckoutHire}
+            onSelectPlan={handlePurchasePlan}
+            onIndividualPurchase={() => {
+              if (!pricingReady) {
+                openAssignProfessionalPrompt();
+                return;
+              }
+              openIndividualPurchase();
+            }}
+            onRequireProfessional={openAssignProfessionalPrompt}
+            paymentLoading={checkoutPaymentLoading || packageCheckoutLoading}
+            paymentError={checkoutPaymentError || packageCheckoutError}
+            needsResidencyConfirm={!usesDlocalCheckout}
+            residencySaving={residencySaving}
+            variant="calm"
+            presentation="hire"
+            preferInitialMeeting={preferInitialMeeting}
+            professionalName={hireProfessional?.fullName ?? null}
+            professionalFirstName={hireProfessional?.firstName ?? null}
+            professionalLastName={hireProfessional?.lastName ?? null}
+            hireProfessional={
+              hireProfessional
+                ? {
+                    fullName: hireProfessional.fullName,
+                    firstName: hireProfessional.firstName,
+                    lastName: hireProfessional.lastName,
+                    title: hireProfessional.title,
+                    rating: hireProfessional.rating,
+                    verified: hireProfessional.verified,
+                    yearsExperience: hireProfessional.yearsExperience,
+                    specialties: hireProfessional.specialties,
+                    approach: hireProfessional.approach,
+                    photoUrl: hirePhoto || null
+                  }
+                : null
+            }
+            onImageFallback={props.onImageFallback}
+            onConfirmResidency={async (iso) => {
+              if (!props.onConfirmResidency) {
+                return;
+              }
+              setResidencySaving(true);
+              try {
+                const result = await props.onConfirmResidency(iso);
+                if (!result.ok) {
+                  setCheckoutPaymentError(result.error ?? "");
+                } else {
+                  setCheckoutPaymentError("");
+                  setPackageCheckoutError("");
+                }
+              } finally {
+                setResidencySaving(false);
+              }
+            }}
+          />
+        </div>
+
+        {packagePaymentSuccess ? (
+          <PaymentSuccessModal
+            language={props.language}
+            summary={packagePaymentSuccess}
+            onDismiss={dismissPackagePaymentSuccess}
+          />
+        ) : null}
+
+        {individualPaymentSuccess ? (
+          <PaymentSuccessModal
+            language={props.language}
+            summary={individualPaymentSuccess}
+            onDismiss={dismissIndividualPaymentSuccess}
+          />
+        ) : null}
+
+        {individualQtyOpen && individualUnitPriceMajor !== null ? (
+          <IndividualSessionsQtyModal
+            language={props.language}
+            currency={props.currency}
+            fxRates={props.fxRates}
+            qty={individualQtyDraft}
+            unitPriceMajor={individualUnitPriceMajor}
+            quote={individualQuote}
+            quoteLoading={individualQuoteLoading}
+            usesLocalCurrency={usesDlocalCheckout}
+            market={props.state.patientMarket}
+            loading={individualPaymentLoading}
+            error={individualPaymentError || null}
+            onQty={setIndividualQtyDraft}
+            onClose={() => {
+              setIndividualQtyOpen(false);
+              setIndividualQtyDraft("1");
+            }}
+            onContinue={() => proceedIndividualToPayment()}
+          />
+        ) : null}
+
+        {assignProfessionalModalOpen ? (
+          <AssignProfessionalPromptModal
+            language={props.language}
+            onClose={() => setAssignProfessionalModalOpen(false)}
+            onChooseProfessional={goChooseProfessional}
+          />
+        ) : null}
+      </>
+    );
+  }
+
   return (
     <div className="page-stack sessions-booking-page sessions-booking-page--ml session-rn-root">
       <CalmPortalToolbarRow mountId="sessions-hero-toolbar-mount" />
@@ -1545,87 +1713,6 @@ export function BookingPage(props: {
           onOpenDetail={props.onOpenBookingDetail}
           onReschedule={(booking) => openReschedulePanelForBooking(booking)}
         />
-
-      {showPackageSection && isCheckoutFlow ? (
-        <section
-          ref={checkoutSectionRef}
-          tabIndex={-1}
-          className="content-card booking-session-card booking-card-minimal sessions-package-options-panel"
-          aria-label={t(props.language, {
-            es: "Comprar sesiones",
-            en: "Buy sessions",
-            pt: "Comprar sessoes"
-          })}
-        >
-          <CheckoutPackagesPanel
-            language={props.language}
-            currency={props.currency}
-            residencyCountry={props.state.profileResidencyCountry}
-            fxRates={props.fxRates}
-            packagesLoading={packagesLoading && hasPricingProfessional}
-            packagePlans={displayPackagePlans}
-            featuredPackageId={displayFeaturedPackageId}
-            pricingReady={pricingReady}
-            unitPriceMajor={pricingReady ? individualUnitPriceMajor : null}
-            onClose={() => {
-              setCheckoutPaymentLoading(false);
-              setCheckoutPaymentPlanId(null);
-              setCheckoutPaymentError("");
-              resetIndividualPurchaseUi();
-              setCheckoutFlow(false);
-            }}
-            onSelectPlan={handlePurchasePlan}
-            onIndividualPurchase={() => {
-              if (!pricingReady) {
-                openAssignProfessionalPrompt();
-                return;
-              }
-              openIndividualPurchase();
-            }}
-            onRequireProfessional={openAssignProfessionalPrompt}
-            paymentLoading={checkoutPaymentLoading || packageCheckoutLoading}
-            paymentError={checkoutPaymentError || packageCheckoutError}
-            needsResidencyConfirm={!usesDlocalCheckout}
-            residencySaving={residencySaving}
-            variant="calm"
-            professionalName={props.professionals.find((item) => item.id === pricingProfessionalId)?.fullName ?? null}
-            professionalFirstName={props.professionals.find((item) => item.id === pricingProfessionalId)?.firstName ?? null}
-            professionalLastName={props.professionals.find((item) => item.id === pricingProfessionalId)?.lastName ?? null}
-            slotLabel={
-              selectedSlot
-                ? new Intl.DateTimeFormat(
-                    props.language === "en" ? "en-US" : props.language === "pt" ? "pt-BR" : "es-AR",
-                    {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                      hour: "numeric",
-                      minute: "2-digit",
-                      timeZone: props.state.profile.timezone
-                    }
-                  ).format(new Date(selectedSlot.startsAt))
-                : null
-            }
-            onConfirmResidency={async (iso) => {
-              if (!props.onConfirmResidency) {
-                return;
-              }
-              setResidencySaving(true);
-              try {
-                const result = await props.onConfirmResidency(iso);
-                if (!result.ok) {
-                  setCheckoutPaymentError(result.error ?? "");
-                } else {
-                  setCheckoutPaymentError("");
-                  setPackageCheckoutError("");
-                }
-              } finally {
-                setResidencySaving(false);
-              }
-            }}
-          />
-        </section>
-      ) : null}
         </div>
         <aside className="sessions-calm-side">
           <SessionsContextRail
@@ -1674,52 +1761,130 @@ export function BookingPage(props: {
         onClose={() => setReviewsModalProfessionalId(null)}
       />
 
-      <BookingActionModal
-        panelMode={panelMode}
-        modalProfessional={
-          modalProfessional ?? {
-            fullName: props.state.assignedProfessionalName ?? t(props.language, {
-              es: "Profesional",
-              en: "Professional",
-              pt: "Profissional"
-            }),
-            title: ""
+      {panelMode && reserveProfessionalForFlow ? (
+        <ReserveFlow
+          language={props.language}
+          timeZone={props.sessionTimezone}
+          mode={resolveReserveMode({
+            panelMode,
+            creditsRemaining: pendingSessions,
+            canReschedule: !rescheduleBlocked24,
+            trialRebook: trialRebookMode && canBookPaidTrialRebook
+          })}
+          professional={{
+            fullName: reserveProfessionalForFlow.fullName,
+            firstName: reserveProfessionalForFlow.firstName,
+            lastName: reserveProfessionalForFlow.lastName,
+            title: reserveProfessionalForFlow.title,
+            rating: reserveProfessionalForFlow.rating,
+            verified: reserveProfessionalForFlow.verified,
+            yearsExperience: reserveProfessionalForFlow.yearsExperience,
+            specialties: reserveProfessionalForFlow.specialties,
+            approach: reserveProfessionalForFlow.approach,
+            photoUrl: modalProfessionalPhoto || null
+          }}
+          slots={availableSlots}
+          slotsLoading={slotsLoading || awaitingRemoteSlots}
+          selectedSlotId={selectedSlotId}
+          currentBookingStartsAt={editingBooking?.startsAt ?? null}
+          creditsRemaining={pendingSessions}
+          packageSize={props.state.subscription.creditsTotal}
+          reservedCount={upcomingConfirmedBookings.filter((booking) => booking.bookingMode !== "trial").length}
+          noticeHours={resolvePatientChangeNoticeHours(
+            reserveProfessionalForFlow.cancellationHours
+          )}
+          priceLabel={
+            pricingReady && individualUnitPriceMajor !== null
+              ? formatPackageHireAmount({
+                  amountMajor: convertUsdMajorToDisplayMajor(
+                    individualUnitPriceMajor,
+                    props.currency,
+                    props.fxRates
+                  ),
+                  displayCurrency: props.currency,
+                  language: props.language,
+                  residencyCountry: props.state.profileResidencyCountry
+                })
+              : null
           }
-        }
-        modalProfessionalPhoto={modalProfessionalPhoto}
-        onImageFallback={props.onImageFallback}
-        selectedSlotId={selectedSlotId}
-        availableSlots={availableSlots}
-        slotsLoading={slotsLoading || awaitingRemoteSlots}
-        pendingSessions={pendingSessions}
-        trialRebookMode={trialRebookMode && canBookPaidTrialRebook}
-        bookingActionError={bookingActionError}
-        canConfirmBooking={canConfirmBooking}
-        slotHoldLoading={slotHoldLoading}
-        bookingSubmitting={bookingSubmitting}
-        holdExpiresAt={panelMode === "new" ? slotHoldExpiresAt : undefined}
-        language={props.language}
-        sessionTimezone={props.sessionTimezone}
-        onSelectSlot={(slotId) => {
-          setSelectedSlotId(slotId);
-          setBookingActionError("");
-          if (!slotId) {
+          currencyCode={props.currency}
+          error={bookingActionError || null}
+          confirmBlocked={
+            resolveReserveMode({
+              panelMode,
+              creditsRemaining: pendingSessions,
+              canReschedule: !rescheduleBlocked24,
+              trialRebook: trialRebookMode && canBookPaidTrialRebook
+            }) === "pay"
+              ? !selectedSlotId || bookingSubmitting
+              : !canConfirmBooking || bookingSubmitting || slotHoldLoading
+          }
+          confirmLoading={bookingSubmitting || slotHoldLoading}
+          onBack={closeBookingPanel}
+          onSelectSlot={(slotId) => {
+            setSelectedSlotId(slotId);
+            setBookingActionError("");
+            const mode = resolveReserveMode({
+              panelMode,
+              creditsRemaining: pendingSessions,
+              canReschedule: !rescheduleBlocked24,
+              trialRebook: trialRebookMode && canBookPaidTrialRebook
+            });
+            if (!slotId || mode === "pay") {
+              holdAcquireGenerationRef.current += 1;
+              void releaseCurrentSlotHold();
+              return;
+            }
+            const slot = availableSlots.find((item) => item.id === slotId) ?? null;
+            if (slot && panelMode === "new") {
+              void acquireHoldForSelectedSlot(slot);
+            } else {
+              holdAcquireGenerationRef.current += 1;
+              void releaseCurrentSlotHold();
+            }
+          }}
+          onConfirm={() => {
+            const mode = resolveReserveMode({
+              panelMode,
+              creditsRemaining: pendingSessions,
+              canReschedule: !rescheduleBlocked24,
+              trialRebook: trialRebookMode && canBookPaidTrialRebook
+            });
+            if (mode === "pay") {
+              // Cerrar reserva sin navegar a returnTo: quedamos en /sessions?flow=checkout.
+              holdAcquireGenerationRef.current += 1;
+              void releaseCurrentSlotHold();
+              setRescheduleBlocked24(false);
+              setPanelMode(null);
+              setEditingBookingId(null);
+              setSelectedSlotId("");
+              setBookingActionError("");
+              setSlotHoldLoading(false);
+              setTrialRebookMode(false);
+              bookingReturnToRef.current = null;
+              clearPersistedBookingReturnTo();
+              setCheckoutFlow(true);
+              return;
+            }
+            void handleBooking();
+          }}
+          onBuyMore={() => {
             holdAcquireGenerationRef.current += 1;
             void releaseCurrentSlotHold();
-            return;
-          }
-          const slot = availableSlots.find((item) => item.id === slotId) ?? null;
-          if (slot && panelMode === "new") {
-            void acquireHoldForSelectedSlot(slot);
-          } else {
-            holdAcquireGenerationRef.current += 1;
-            void releaseCurrentSlotHold();
-          }
-        }}
-        onClose={closeBookingPanel}
-        onConfirm={handleBooking}
-        formatDateTime={formatDateTime}
-      />
+            setRescheduleBlocked24(false);
+            setPanelMode(null);
+            setEditingBookingId(null);
+            setSelectedSlotId("");
+            setBookingActionError("");
+            setSlotHoldLoading(false);
+            setTrialRebookMode(false);
+            bookingReturnToRef.current = null;
+            clearPersistedBookingReturnTo();
+            setCheckoutFlow(true);
+          }}
+          onImageFallback={props.onImageFallback}
+        />
+      ) : null}
 
       {packagePaymentSuccess ? (
         <PaymentSuccessModal
