@@ -49,6 +49,11 @@ export function SessionCreditsMeter(props: {
   return (
     <div className={rowClass} aria-hidden="true">
       {dots.map((dot, index) => {
+        if (variant === "home") {
+          // puntos4: tomada + reservada = lleno; libre = vacío punteado.
+          if (dot === "free") return <i key={index} />;
+          return <i key={index} className="is-used" />;
+        }
         if (dot === "taken") return <i key={index} className="is-used" />;
         if (dot === "free") return <i key={index} className="is-free" />;
         // Reservada = estilo base del DS (salvia sólida, sin clase).

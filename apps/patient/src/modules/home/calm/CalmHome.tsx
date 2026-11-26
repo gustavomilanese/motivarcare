@@ -1,5 +1,7 @@
 import { type SyntheticEvent, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { type AppLanguage, type DisplayFxRates, type LocalizedText, type SupportedCurrency, textByLanguage } from "@therapy/i18n-config";
+import { professionalCountryLabel } from "../../app/lib/professionalCountryLabel";
 import { findProfessionalById } from "../../app/lib/professionals";
 import type { Booking, PatientAppState, Professional, TimeSlot } from "../../app/types";
 import { CalmBetweenSessions } from "./CalmBetweenSessions";
@@ -52,6 +54,7 @@ export function CalmHome(props: {
   onReserveAnother: () => void;
   onBuyAnother: () => void;
 }) {
+  const navigate = useNavigate();
   const [now] = useState(() => new Date());
   const session = props.state.session;
   const firstName = patientFirstName(session?.fullName, session?.firstName);
@@ -262,6 +265,13 @@ export function CalmHome(props: {
                 props.onGoToBooking(reserveProfessional.id);
               }}
             />
+            <CalmBetweenSessions
+              language={props.language}
+              timeZone={props.timeZone}
+              now={now}
+              authToken={props.state.authToken}
+              mode={homeCase === "assigned" ? "assigned" : "between"}
+            />
           </div>
         )}
         {homeCase === "new" ? (
@@ -290,10 +300,12 @@ export function CalmHome(props: {
               packageName={props.state.subscription.packageName}
               packageSize={props.state.subscription.creditsTotal}
               reserved={reservedSessions}
+              countryLabel={professionalCountryLabel(props.activeProfessional.birthCountry)}
               onImageFallback={props.onImageFallback}
               onChat={() => props.onOpenChat(props.activeProfessional!.id)}
               onProfile={props.onOpenProfile}
               onBuyMore={props.onBuyAnother}
+              onShareHowGoing={() => navigate("/diario/nueva")}
             />
             <CalmComplementar
               language={props.language}
@@ -323,13 +335,15 @@ export function CalmHome(props: {
         </div>
       ) : null}
 
-      <CalmBetweenSessions
-        language={props.language}
-        timeZone={props.timeZone}
-        now={now}
-        authToken={props.state.authToken}
-        mode={homeCase === "new" ? "welcome" : homeCase === "assigned" ? "assigned" : "between"}
-      />
+      {homeCase === "new" ? (
+        <CalmBetweenSessions
+          language={props.language}
+          timeZone={props.timeZone}
+          now={now}
+          authToken={props.state.authToken}
+          mode="welcome"
+        />
+      ) : null}
     </div>
   );
 }

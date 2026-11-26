@@ -81,6 +81,21 @@
   font-style: normal;
 }
 
+.calm-pro2-sep {
+  color: var(--tinta-tenue);
+}
+
+.calm-pro2-pais {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.calm-pro2-pais svg {
+  flex: none;
+  color: var(--verde-medio);
+}
+
 .calm-pro2-pills {
   display: flex;
   flex-wrap: nowrap;
@@ -195,6 +210,8 @@
   align-items: center;
   flex-wrap: wrap;
   margin-top: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linea);
 }
 
 .calm-pro2-botones .calm-btn {

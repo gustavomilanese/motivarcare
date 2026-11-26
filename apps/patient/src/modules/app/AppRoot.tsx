@@ -609,6 +609,7 @@ function mapDirectoryProfessionalToLegacyProfessional(
     sessionPriceUsd: number | null;
     activePatientsCount: number;
     cancellationHours?: number;
+    birthCountry?: string | null;
     slots: Array<{ id: string; startsAt: string; endsAt: string }>;
   },
   language: AppLanguage
@@ -632,7 +633,8 @@ function mapDirectoryProfessionalToLegacyProfessional(
     activePatients: item.activePatientsCount,
     introVideoUrl: "",
     slots: item.slots ?? [],
-    cancellationHours: item.cancellationHours
+    cancellationHours: item.cancellationHours,
+    birthCountry: item.birthCountry ?? null
   };
 }
 

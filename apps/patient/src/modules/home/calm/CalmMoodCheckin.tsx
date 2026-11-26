@@ -1,34 +1,31 @@
 import { useNavigate } from "react-router-dom";
 import { type AppLanguage, type LocalizedText, textByLanguage } from "@therapy/i18n-config";
 import { MOOD_OPTIONS } from "../../emotional-diary/lib/moods";
-import { IconCandado } from "./calmIcons";
+import { IconCandado, IconFlecha } from "./calmIcons";
 import { MoodClimateIcon } from "./MoodClimateIcon";
 
 function t(language: AppLanguage, values: LocalizedText): string {
   return textByLanguage(language, values);
 }
 
-/** Check-in “El clima de tu día” (home) — definición Alternativa A. */
+/** Check-in “¿Cómo está tu día?” — Ronda 2 `.clima` / `.ops-clima`. */
 export function CalmMoodCheckin(props: { language: AppLanguage }) {
   const navigate = useNavigate();
 
   return (
     <article className="calm-card calm-mood" data-tour="patient-tour-diary">
-      <div>
-        <h3>
+      <div className="calm-mood-cab">
+        <b>
           {t(props.language, {
             es: "¿Cómo está tu día?",
             en: "How is your day?",
             pt: "Como está o seu dia?"
           })}
-        </h3>
-        <p className="calm-mood__blurb">
-          {t(props.language, {
-            es: "El clima de tu día. Elegí el que mejor te representa ahora.",
-            en: "The weather of your day. Pick the one that fits you now.",
-            pt: "O clima do seu dia. Escolha o que melhor te representa agora."
-          })}
-        </p>
+        </b>
+        <button type="button" className="calm-text-link" onClick={() => navigate("/diario")}>
+          {t(props.language, { es: "Ir al diario", en: "Open diary", pt: "Ir ao diário" })}
+          <IconFlecha size={14} />
+        </button>
       </div>
       <div className="calm-mood-row" role="list">
         {MOOD_OPTIONS.map((mood) => (

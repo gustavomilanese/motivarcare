@@ -4,7 +4,7 @@ import { professionalAccessibleName } from "../../app/lib/professionalDisplayNam
 import { professionalPhotoSrc } from "../../app/services/api";
 import type { Message, Professional } from "../../app/types";
 import { calmGivenName } from "./calmHomeFormat";
-import { IconChat, IconEscudo, IconFlecha } from "./calmIcons";
+import { IconChat, IconEscudo, IconFeedback, IconFlecha, IconPin } from "./calmIcons";
 import { calmProRatingLabel, calmProWroteLabel } from "./calmProMessageLabel";
 import { SessionCreditsMeter } from "./SessionCreditsMeter";
 import { useProfessionalThreadPreview } from "./useProfessionalThreadPreview";
@@ -61,11 +61,13 @@ export function CalmPro2Card(props: {
   packageName: string;
   packageSize: number;
   reserved?: number;
+  /** País de origen del pro (mock `.pais`); opcional si no hay dato. */
+  countryLabel?: string | null;
   onImageFallback: (event: SyntheticEvent<HTMLImageElement>) => void;
   onChat: () => void;
   onProfile: () => void;
   onBuyMore: () => void;
-  onShareHowGoing?: () => void;
+  onShareHowGoing: () => void;
 }) {
   const remote = useProfessionalThreadPreview(props.authToken, props.professional.id);
   const source = remote.messages ?? props.messages;
@@ -77,6 +79,7 @@ export function CalmPro2Card(props: {
   const name = professionalAccessibleName(props.professional);
   const rating =
     props.professional.rating > 0 ? calmProRatingLabel(props.professional.rating, props.language) : "";
+  const country = props.countryLabel?.trim() ?? "";
   const given = calmGivenName(props.professional);
   const packageLine = props.packageName.trim();
   const withName =
@@ -118,9 +121,20 @@ export function CalmPro2Card(props: {
             {t(props.language, { es: "Tu terapeuta", en: "Your therapist", pt: "Sua terapeuta" })}
           </span>
           <b>{name}</b>
-          {rating ? (
+          {rating || country ? (
             <span className="calm-pro2-rating">
-              <em>★</em> {rating}
+              {rating ? (
+                <>
+                  <em>★</em> {rating}
+                </>
+              ) : null}
+              {rating && country ? <span className="calm-pro2-sep">·</span> : null}
+              {country ? (
+                <span className="calm-pro2-pais">
+                  <IconPin size={14} />
+                  {country}
+                </span>
+              ) : null}
             </span>
           ) : null}
         </div>
@@ -186,15 +200,14 @@ export function CalmPro2Card(props: {
           <IconChat size={18} />
           {t(props.language, { es: "Escribile", en: "Write", pt: "Escreva" })}
         </button>
-        {props.onShareHowGoing ? (
-          <button type="button" className="calm-btn calm-btn--outline" onClick={props.onShareHowGoing}>
-            {t(props.language, {
-              es: "Contanos cómo te va",
-              en: "Tell us how it's going",
-              pt: "Conte como está"
-            })}
-          </button>
-        ) : null}
+        <button type="button" className="calm-btn calm-btn--outline" onClick={props.onShareHowGoing}>
+          <IconFeedback size={18} />
+          {t(props.language, {
+            es: "Contanos cómo te va",
+            en: "Tell us how it's going",
+            pt: "Conte como está"
+          })}
+        </button>
       </div>
     </article>
   );

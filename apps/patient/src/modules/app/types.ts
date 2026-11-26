@@ -202,6 +202,8 @@ export interface Professional {
   slots: TimeSlot[];
   /** Antelación mínima (horas) para cancelar/reprogramar; configurable por el profesional (máx. 24). */
   cancellationHours?: number;
+  /** País de origen (ISO o texto); pin en pro2 Ronda 2. */
+  birthCountry?: string | null;
 }
 
 export interface TimeSlot {

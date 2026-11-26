@@ -118,6 +118,20 @@ export function IconCorazon(props: { size?: number }) {
   );
 }
 
+/** Sprite Ronda 2 `#i-feedback` (corazón relleno). */
+export function IconFeedback(props: { size?: number }) {
+  const size = props.size ?? 22;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M12 20.3l-1.3-1.2C6 14.9 3 12.1 3 8.7 3 6 5.1 3.9 7.8 3.9c1.5 0 3 .7 4.2 1.9 1.2-1.2 2.7-1.9 4.2-1.9C18.9 3.9 21 6 21 8.7c0 3.4-3 6.2-7.7 10.4z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
 export function IconRespira(props: { size?: number }) {
   return (
     <Line size={props.size}>

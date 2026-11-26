@@ -3,7 +3,6 @@ import { bookingJoinUrl, type AppLanguage, type LocalizedText, textByLanguage } 
 import { professionalAccessibleName, professionalFirstName } from "../../app/lib/professionalDisplayName";
 import type { Booking, Professional } from "../../app/types";
 import { CalmPersonHit } from "./CalmPersonHit";
-import { CalmSessionCreditsBadge } from "./CalmSessionCreditsBadge";
 import { CalmSessionRescheduleButton } from "./CalmSessionRescheduleButton";
 import {
   formatClock,
@@ -46,10 +45,6 @@ export function CalmSessionCard(props: {
   if (!booking || !professional) {
     return (
       <article className="calm-card calm-session calm-session--empty">
-        <div className="calm-session-top">
-          <span className="calm-session-top-spacer" aria-hidden="true" />
-          <CalmSessionCreditsBadge language={language} available={props.availableSessions} />
-        </div>
         <h2>
           {professional
             ? t(language, {
@@ -115,7 +110,6 @@ export function CalmSessionCard(props: {
           <span className="calm-chip-dot" aria-hidden="true" />
           {sessionChipLabel(timing, language)}
         </p>
-        <CalmSessionCreditsBadge language={language} available={props.availableSessions} />
       </div>
       <div>
         <h2 className="calm-session-when">
@@ -138,13 +132,11 @@ export function CalmSessionCard(props: {
         </p>
       </div>
       <CalmPersonHit
-        language={language}
         name={name}
         meta={meta}
         photoUrl={props.photoUrl}
         onImageFallback={props.onImageFallback}
         onOpenProfile={props.onOpenProfile}
-        metaLines={2}
       />
       <div className="calm-session-actions">
         {joinUrl ? (

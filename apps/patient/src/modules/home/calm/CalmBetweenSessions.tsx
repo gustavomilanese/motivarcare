@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { type AppLanguage, type LocalizedText, textByLanguage } from "@therapy/i18n-config";
 import { CalmFirstTherapyCard } from "./CalmFirstTherapyCard";
 import { CalmMoodCheckin } from "./CalmMoodCheckin";
-import { CalmWeekPlot } from "./CalmWeekPlot";
 import { IconFlecha, IconRespira } from "./calmIcons";
 
 function t(language: AppLanguage, values: LocalizedText): string {
@@ -20,10 +19,12 @@ export function CalmBetweenSessions(props: {
   const welcome = props.mode === "welcome";
   const assigned = props.mode === "assigned";
   const phoneCompact = assigned || props.mode === "between";
+  /* Lámina 1 r2: mood + respiración (sin “Tu semana”). */
+  const twoCol = !welcome;
 
   return (
     <section
-      className={`calm-between${phoneCompact ? " calm-between--phone-compact" : ""}${assigned ? " calm-between--assigned" : ""}`}
+      className={`calm-between${phoneCompact ? " calm-between--phone-compact" : ""}${assigned ? " calm-between--assigned" : ""}${twoCol ? " calm-between--r2" : ""}`}
       aria-labelledby="calm-between-title"
     >
       <header className="calm-between-head">
@@ -32,40 +33,13 @@ export function CalmBetweenSessions(props: {
             ? t(props.language, { es: "Mientras tanto", en: "In the meantime", pt: "Enquanto isso" })
             : t(props.language, { es: "Entre sesiones", en: "Between sessions", pt: "Entre sessões" })}
         </h2>
-        {welcome ? null : (
-          <button type="button" className="calm-text-link" onClick={() => navigate("/diario")}>
-            {t(props.language, { es: "Ir al diario", en: "Open diary", pt: "Ir ao diário" })}
-            <IconFlecha size={16} />
-          </button>
-        )}
       </header>
-      <div className={`calm-between-grid${welcome ? " calm-between-grid--welcome" : ""}`}>
+      <div
+        className={`calm-between-grid${welcome ? " calm-between-grid--welcome" : ""}${twoCol ? " calm-between-grid--r2" : ""}`}
+      >
         {welcome ? null : <CalmMoodCheckin language={props.language} />}
 
-        {welcome ? (
-          <CalmFirstTherapyCard language={props.language} />
-        ) : (
-          <article className="calm-card calm-week">
-            <div>
-              <h3>{t(props.language, { es: "Tu semana", en: "Your week", pt: "Sua semana" })}</h3>
-              <p>
-                {t(props.language, {
-                  es: "Cómo te sentiste los últimos 7 días",
-                  en: "How you felt over the last 7 days",
-                  pt: "Como você se sentiu nos últimos 7 dias"
-                })}
-              </p>
-            </div>
-            <div className="calm-week-plot">
-              <CalmWeekPlot
-                language={props.language}
-                timeZone={props.timeZone}
-                now={props.now}
-                authToken={props.authToken}
-              />
-            </div>
-          </article>
-        )}
+        {welcome ? <CalmFirstTherapyCard language={props.language} /> : null}
 
         <article className="calm-card calm-breath" data-tour="patient-tour-exercises">
           <span className="calm-breath-icon" aria-hidden="true">

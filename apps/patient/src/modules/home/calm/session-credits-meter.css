@@ -11,33 +11,27 @@
   font-size: 13px;
 }
 
+/* Home / pro2: `.puntos4` Ronda 2 — 12px, 2 estados (lleno / vacío). */
 .calm-dots {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 5px;
+  margin-top: 0;
+  margin-left: auto;
+  align-self: center;
 }
 
-/* Base = reservada (salvia sólida), como `.puntos span` del DS. */
 .calm-dots i {
-  width: 22px;
-  height: 22px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--salvia);
-  border: 1.5px solid var(--bosque);
+  background: transparent;
+  border: 1.5px dashed var(--salvia-fuerte);
   box-sizing: border-box;
 }
 
-/* Tomada / `.usada` */
+/* Consumido (tomada + reservada) = `.u` del mock */
 .calm-dots i.is-used {
-  background: var(--bosque);
-  border-style: solid;
-  border-color: var(--bosque);
-}
-
-/* Disponible / `.libre` */
-.calm-dots i.is-free {
-  background: transparent;
-  border-style: dashed;
-  border-color: var(--salvia-fuerte);
+  background: var(--salvia);
+  border: 1.5px solid var(--bosque);
 }
