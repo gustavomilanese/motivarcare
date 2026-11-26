@@ -44,13 +44,15 @@ function safeZone(timeZone: string): string {
 
 export function formatDayHeading(now: Date, timeZone: string, language: AppLanguage): string {
   const zone = safeZone(timeZone);
-  const formatted = new Intl.DateTimeFormat(localeTag(language), {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: zone
-  }).format(now);
-  return formatted.toLocaleUpperCase(localeTag(language));
+  const locale = localeTag(language);
+  /* Mock `.t-fecha`: «Miércoles 4 de noviembre» (sin coma), en mayúsculas vía CSS. */
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: zone }).format(now);
+  const day = new Intl.DateTimeFormat(locale, { day: "numeric", timeZone: zone }).format(now);
+  const month = new Intl.DateTimeFormat(locale, { month: "long", timeZone: zone }).format(now);
+  const de = language === "en" ? " " : " de ";
+  const formatted =
+    language === "en" ? `${weekday} ${day} ${month}` : `${weekday} ${day}${de}${month}`;
+  return formatted.toLocaleUpperCase(locale);
 }
 
 export function formatClock(iso: string, timeZone: string, language: AppLanguage): string {

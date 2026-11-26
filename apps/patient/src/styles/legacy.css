@@ -1,7 +1,8 @@
 /* Fonts loaded via index.html so this sheet applies immediately (avoids blank auth layout on first paint). */
 
 :root {
-  font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* Portal nuevo: Manrope. Pantallas legacy con wrapper propio pueden pisar. */
+  font-family: "Manrope", system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   color: #0f172a;
   line-height: 1.45;
   /* CTAs login / welcome (alineado gate profesional + Stripe-like) */
@@ -74,14 +75,8 @@
   border-radius: var(--portal-radius);
 }
 
-h1,
-h2,
-h3 {
-  font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  color: #1e293b;
-}
+/* Tipografía de headings: portal nuevo en ronda2-tokens.css (Fraunces).
+   No forzar Plus Jakarta acá — pelea con Inicio / matching / reserva. */
 
 * {
   box-sizing: border-box;

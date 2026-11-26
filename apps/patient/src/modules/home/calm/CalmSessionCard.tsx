@@ -112,13 +112,11 @@ export function CalmSessionCard(props: {
           {sessionChipLabel(timing, language)}
         </p>
       </div>
-      <div>
-        <h2 className="calm-session-when">
-          {sameDay
-            ? t(language, { es: `Hoy, ${clock}`, en: `Today, ${clock}`, pt: `Hoje, ${clock}` })
-            : `${formatWeekdayDate(booking.startsAt, timeZone, language)}, ${clock}`}
-        </h2>
-        <p className="calm-session-meta">
+      <h2 className="calm-session-when">
+        {sameDay
+          ? t(language, { es: `Hoy, ${clock}`, en: `Today, ${clock}`, pt: `Hoje, ${clock}` })
+          : `${formatWeekdayDate(booking.startsAt, timeZone, language)}, ${clock}`}
+        <small className="calm-session-meta">
           {minutes
             ? t(language, {
                 es: `Videollamada de ${minutes} min · ${timezoneCaption(timeZone, language, now)}`,
@@ -130,8 +128,8 @@ export function CalmSessionCard(props: {
                 en: `Video call · ${timezoneCaption(timeZone, language, now)}`,
                 pt: `Videochamada · ${timezoneCaption(timeZone, language, now)}`
               })}
-        </p>
-      </div>
+        </small>
+      </h2>
       <CalmPersonHit
         name={name}
         meta={meta}

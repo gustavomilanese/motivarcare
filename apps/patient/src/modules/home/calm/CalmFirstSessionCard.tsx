@@ -73,21 +73,19 @@ export function CalmFirstSessionCard(props: {
           })}
         </p>
       </div>
-      <div>
-        <h2 className="calm-session-when">
-          {needsPurchase
-            ? t(props.language, {
-                es: "Comprá y reservá tu próxima sesión",
-                en: "Buy and book your next session",
-                pt: "Compre e reserve sua próxima sessão"
-              })
-            : t(props.language, {
-                es: "Reservá tu próxima sesión",
-                en: "Book your next session",
-                pt: "Reserve sua próxima sessão"
-              })}
-        </h2>
-        <p className="calm-session-meta calm-first-session__meta">
+      <h2 className="calm-session-when">
+        {needsPurchase
+          ? t(props.language, {
+              es: "Comprá y reservá tu próxima sesión",
+              en: "Buy and book your next session",
+              pt: "Compre e reserve sua próxima sessão"
+            })
+          : t(props.language, {
+              es: "Reservá tu próxima sesión",
+              en: "Book your next session",
+              pt: "Reserve sua próxima sessão"
+            })}
+        <small className="calm-session-meta calm-first-session__meta">
           {slots.length > 0
             ? metaWithSlots
             : t(props.language, {
@@ -95,8 +93,8 @@ export function CalmFirstSessionCard(props: {
                 en: "Pick a time on the calendar.",
                 pt: "Escolha um horário na agenda."
               })}
-        </p>
-      </div>
+        </small>
+      </h2>
       {slots.length > 0 ? (
         <CalmFirstSessionSlotList
           language={props.language}

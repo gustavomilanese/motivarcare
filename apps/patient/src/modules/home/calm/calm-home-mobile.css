@@ -98,15 +98,8 @@
   display: inline;
 }
 
-.calm-lead--desktop-only {
-  display: block;
-}
-
 @media (max-width: 1080px) {
-  .calm-home[data-calm-case="assigned"] .calm-lead--desktop-only,
-  .calm-home[data-calm-case="upcoming"] .calm-lead--desktop-only {
-    display: none;
-  }
+  /* Bajada del saludo: ver calm-home-saludo.css */
 
   .calm-home[data-calm-case="new"] .calm-between {
     display: none;

@@ -7,6 +7,7 @@ import type { Booking, PatientAppState, Professional, TimeSlot } from "../../app
 import { CalmBetweenSessions } from "./CalmBetweenSessions";
 import { CalmComplementar } from "./CalmComplementar";
 import { CalmFirstSessionCard } from "./CalmFirstSessionCard";
+import { CalmHomeSaludo } from "./CalmHomeSaludo";
 import { CalmPro2Card } from "./CalmPro2Card";
 import { CalmSessionCard } from "./CalmSessionCard";
 import { CalmSuggestedList } from "./CalmSuggestedList";
@@ -168,32 +169,23 @@ export function CalmHome(props: {
   return (
     <div className="calm-home" data-calm-case={homeCase}>
       <CalmPortalToolbarRow mountId="dashboard-hero-toolbar-mount" />
-      <header className="calm-head">
-        <div>
-          <p className="calm-kicker">
-            {homeCase === "new"
-              ? t(props.language, { es: "Te damos la bienvenida", en: "Welcome", pt: "Boas-vindas" })
-              : formatDayHeading(now, props.timeZone, props.language)}
-          </p>
-          <h1>
-            {firstName
-              ? t(props.language, { es: "Hola, ", en: "Hi, ", pt: "Olá, " })
-              : t(props.language, { es: "Hola.", en: "Hi.", pt: "Olá." })}
-            {firstName ? <em>{firstName}.</em> : null}
-          </h1>
-          {lead ? (
-            <p
-              className={
-                homeCase === "assigned" || homeCase === "upcoming"
-                  ? "calm-lead calm-lead--desktop-only"
-                  : "calm-lead"
-              }
-            >
-              {lead}
-            </p>
-          ) : null}
-        </div>
-      </header>
+      <CalmHomeSaludo
+        kicker={
+          homeCase === "new"
+            ? t(props.language, { es: "Te damos la bienvenida", en: "Welcome", pt: "Boas-vindas" })
+            : formatDayHeading(now, props.timeZone, props.language)
+        }
+        greeting={
+          firstName
+            ? t(props.language, { es: "Hola, ", en: "Hi, ", pt: "Olá, " })
+            : t(props.language, { es: "Hola.", en: "Hi.", pt: "Olá." })
+        }
+        nameEm={firstName ? `${firstName}.` : null}
+        lead={lead || null}
+        leadClassName={
+          homeCase === "assigned" || homeCase === "upcoming" ? "calm-bajada--desktop-only" : undefined
+        }
+      />
 
       <div className="calm-top">
         {homeCase === "new" ? (

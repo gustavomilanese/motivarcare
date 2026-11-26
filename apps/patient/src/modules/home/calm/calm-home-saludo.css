@@ -1,0 +1,65 @@
+/* Saludo Inicio = Ronda 2 `.saludo` / `.t-fecha` / `.t1` / `.bajada`. */
+
+.calm-saludo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.calm-home .calm-t-fecha {
+  display: block;
+  margin: 0;
+  font: 700 12px/1.4 var(--sans, "Manrope", system-ui, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-medio, #2f6b51);
+}
+
+/* Mock `.t1` */
+.calm-home h1.calm-t1 {
+  margin: 0;
+  font: 500 42px/1.08 var(--serif, "Fraunces", Georgia, serif);
+  font-variation-settings: "SOFT" 60;
+  letter-spacing: -0.01em;
+  color: var(--bosque, #1e4033);
+}
+
+.calm-home h1.calm-t1 em {
+  font-family: inherit;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--bosque-2, #2a5543);
+}
+
+.calm-home .calm-bajada {
+  margin: 0;
+  max-width: none;
+  font-family: var(--sans, "Manrope", system-ui, sans-serif);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--tinta-suave, #5d6a63);
+}
+
+@media (min-width: 1081px) {
+  .calm-home[data-calm-case="assigned"] .calm-bajada.calm-bajada--desktop-only,
+  .calm-home[data-calm-case="upcoming"] .calm-bajada.calm-bajada--desktop-only {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1080px) {
+  .calm-home h1.calm-t1 {
+    font-size: 32px;
+  }
+
+  .calm-home .calm-bajada {
+    font-size: 16px;
+  }
+
+  .calm-home[data-calm-case="assigned"] .calm-bajada--desktop-only,
+  .calm-home[data-calm-case="upcoming"] .calm-bajada--desktop-only {
+    display: none;
+  }
+}

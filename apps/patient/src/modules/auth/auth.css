@@ -1,6 +1,6 @@
 /* Login, registro, recuperar contraseña y verificar email.
    Piel del design system, solo dentro de .auth-shell.
-   Las fuentes Fraunces y Manrope las declara calm-home.css. */
+   Fraunces / Manrope: ronda2-tokens.css. */
 
 .auth-shell {
   --crema: #f5f3eb;

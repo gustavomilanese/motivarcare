@@ -1,12 +1,66 @@
-/* Tokens Ronda 2 / design system 0.1 — https://motivarcare.github.io/app-usuario/ronda-2.html
-   Usar bajo superficies .calm-* / .ronda2-*. No inventar hex ni radios. */
+/* Portal nuevo = Ronda 2 / design system 0.1
+   https://motivarcare.github.io/app-usuario/ronda-2.html
+   Fuente de tipografía y color para superficies Calm. No pelear con legacy. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/brand/ds/fonts/fraunces-latin-full-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/brand/ds/fonts/fraunces-latin-ext-full-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/brand/ds/fonts/fraunces-latin-full-italic.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/brand/ds/fonts/fraunces-latin-ext-full-italic.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/brand/ds/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/brand/ds/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 .ronda2-tokens,
 .calm-home,
 .calm-match,
+.calm-sidebar,
 .sessions-calm,
 .package-hire,
-.reserve-flow {
+.reserve-flow,
+.diary-calm,
+.wellbeing-calm,
+.assigned-pro-page {
   --crema: #f5f3eb;
   --superficie: #ffffff;
   --tinta: #1b2a23;
@@ -44,4 +98,79 @@
   --serif: "Fraunces", Georgia, serif;
   --sans: "Manrope", system-ui, sans-serif;
   --sombra: 0 30px 60px -28px rgba(20, 41, 31, 0.45);
+
+  color: var(--tinta);
+  font-family: var(--sans);
+}
+
+/* Headings del portal nuevo: Fraunces / bosque (Ronda 2). */
+.ronda2-tokens h1,
+.ronda2-tokens h2,
+.ronda2-tokens h3,
+.calm-home h1,
+.calm-home h2,
+.calm-home h3,
+.calm-match h1,
+.calm-match h2,
+.calm-match h3,
+.sessions-calm h1,
+.sessions-calm h2,
+.sessions-calm h3,
+.package-hire h1,
+.package-hire h2,
+.package-hire h3,
+.reserve-flow h1,
+.reserve-flow h2,
+.reserve-flow h3,
+.diary-calm h1,
+.diary-calm h2,
+.diary-calm h3,
+.wellbeing-calm h1,
+.wellbeing-calm h2,
+.wellbeing-calm h3,
+.assigned-pro-page h1,
+.assigned-pro-page h2,
+.assigned-pro-page h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--bosque);
+}
+
+/* Lienzo crema cuando hay superficie Ronda 2 (no el fondo violeta de legacy). */
+body:has(.calm-home),
+body:has(.calm-match),
+body:has(.sessions-calm),
+body:has(.package-hire),
+body:has(.reserve-flow),
+body:has(.diary-calm),
+body:has(.wellbeing-calm),
+body:has(.assigned-pro-page),
+body:has(.auth-shell),
+body:has(.calm-home) #root,
+body:has(.calm-match) #root,
+body:has(.sessions-calm) #root,
+body:has(.package-hire) #root,
+body:has(.reserve-flow) #root,
+body:has(.diary-calm) #root,
+body:has(.wellbeing-calm) #root,
+body:has(.assigned-pro-page) #root,
+body:has(.auth-shell) #root {
+  background: #f5f3eb;
+  --crema: #f5f3eb;
+  --superficie: #fff;
+  --bosque: #1e4033;
+  --bosque-2: #2a5543;
+  --bosque-claro: #eaf1ec;
+  --tinta: #1b2a23;
+  --tinta-suave: #5d6a63;
+  --verde-medio: #2f6b51;
+  --linea: #e2dfd3;
+  --menta: #e7f1ea;
+  --salvia: #d6e7dc;
+  --amarillo: #f5c33b;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
 }
